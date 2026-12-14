@@ -183,7 +183,7 @@ export function PracticeSessionPage() {
             <KanaInput
               value={input}
               onChange={setInput}
-              onSubmit={() => void practice.submitInput(input)}
+              onSubmit={(value) => void practice.submitInput(value)}
               disabled={feedback !== null}
               label="輸入假名答案"
               autoFocus

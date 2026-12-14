@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useStore } from '../../app/store';
 import {
+  buildSynonymIndex,
   generateQuiz,
   gradeChoice,
   modeErrorType,
@@ -14,7 +15,6 @@ import { matchReadingInput, matchWordInput, acceptedForms } from '../../domain/n
 import { recordAttempt } from '../../db/repository';
 import { getStudyDay } from '../../domain/studyDay';
 import { LEECH_LAPSES } from '../../domain/constants';
-import { buildSynonymIndex } from '../../domain/quiz';
 
 export interface AnswerFeedback {
   correct: boolean;
@@ -96,46 +96,50 @@ export function usePracticeSession() {
 
   const stats = useMemo(() => buildAttemptStats(attempts), [attempts]);
 
-  const [questions, setQuestions] = useState<Question[]>(() =>
-    generateQuiz(dataset, { mode, count, scope, seed, stats }),
+  // 題目只在「請求參數」變動時重新產生；作答造成的 stats 變動不應重置進行中的一輪。
+  const scopeRef = useRef(scope);
+  scopeRef.current = scope;
+  const statsRef = useRef(stats);
+  statsRef.current = stats;
+  const requestKey = `${mode}|${String(count)}|${JSON.stringify(scope)}|${seed}`;
+
+  const generated = useMemo(
+    () =>
+      generateQuiz(dataset, {
+        mode,
+        count,
+        scope: scopeRef.current,
+        seed,
+        stats: statsRef.current,
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [requestKey, dataset],
   );
+
+  const [overrideQuestions, setOverrideQuestions] = useState<Question[] | null>(null);
   const [index, setIndex] = useState(0);
   const [feedback, setFeedback] = useState<AnswerFeedback | null>(null);
   const [correctCount, setCorrectCount] = useState(0);
   const [wrong, setWrong] = useState<Question[]>([]);
   const synonymIndex = useMemo(() => buildSynonymIndex(dataset.words), [dataset.words]);
 
+  useEffect(() => {
+    setOverrideQuestions(null);
+    setIndex(0);
+    setFeedback(null);
+    setCorrectCount(0);
+    setWrong([]);
+  }, [generated]);
+
+  const questions = overrideQuestions ?? generated;
   const current = index < questions.length ? questions[index]! : null;
 
-  const submitChoice = async (optionIndex: number) => {
-    if (!current || feedback) return;
-    const correct = gradeChoice(current, optionIndex);
-    await finishAnswer(correct, current.options?.[optionIndex] ?? '');
-  };
-
-  const submitInput = async (value: string) => {
-    if (!current || feedback) return;
-    const word = current.itemType === 'word' ? dataset.wordsById.get(current.itemId) : undefined;
-    let result = { correct: false, usedSynonym: false };
-    if (current.mode === 'dictation') {
-      result = matchReadingInput(value, current.answer);
-    } else if (word) {
-      const synonyms = word.synonymGroup
-        ? (synonymIndex.get(word.synonymGroup) ?? []).filter((entry) => entry.id !== word.id)
-        : [];
-      const matched = matchWordInput(value, word, synonyms);
-      result = { correct: matched.correct, usedSynonym: matched.usedSynonym };
-    } else {
-      result = { correct: acceptedForms(current.answer).includes(value.trim()), usedSynonym: false };
-    }
-    await finishAnswer(result.correct, value, result.usedSynonym ? (current.note ?? null) : null);
-  };
-
-  const finishAnswer = async (correct: boolean, selected: string, synonymNote: string | null = null) => {
-    const question = current!;
-    const now = new Date();
-    await recordAttempt(
-      {
+  const finishAnswer = useCallback(
+    async (correct: boolean, selected: string, synonymNote: string | null = null) => {
+      const question = current;
+      if (!question) return;
+      const now = new Date();
+      await recordAttempt({
         itemType: question.itemType,
         itemId: question.itemId,
         mode: question.mode,
@@ -143,36 +147,81 @@ export function usePracticeSession() {
         now,
         errorType: modeErrorType(question.mode),
         fromWrongbook: scopeKind === 'wrongbook',
-      },
-      undefined,
-    );
-    if (correct) setCorrectCount((value) => value + 1);
-    else setWrong((value) => [...value, question]);
-    setFeedback({ correct, selected, syncedSynonym: synonymNote });
-    await refresh();
-  };
+      });
+      if (correct) setCorrectCount((value) => value + 1);
+      else setWrong((value) => [...value, question]);
+      setFeedback({ correct, selected, syncedSynonym: synonymNote });
+      await refresh();
+    },
+    [current, refresh, scopeKind],
+  );
 
-  const next = () => {
+  const submitChoice = useCallback(
+    async (optionIndex: number) => {
+      if (!current || feedback) return;
+      const correct = gradeChoice(current, optionIndex);
+      await finishAnswer(correct, current.options?.[optionIndex] ?? '');
+    },
+    [current, feedback, finishAnswer],
+  );
+
+  const submitInput = useCallback(
+    async (value: string) => {
+      if (!current || feedback) return;
+      const word = current.itemType === 'word' ? dataset.wordsById.get(current.itemId) : undefined;
+      let correct = false;
+      let usedSynonym = false;
+      if (current.mode === 'dictation') {
+        const result = matchReadingInput(value, current.answer);
+        correct = result.correct;
+      } else if (word) {
+        const synonyms = word.synonymGroup
+          ? (synonymIndex.get(word.synonymGroup) ?? []).filter((entry) => entry.id !== word.id)
+          : [];
+        const matched = matchWordInput(value, word, synonyms);
+        correct = matched.correct;
+        usedSynonym = matched.usedSynonym;
+      } else {
+        correct = acceptedForms(current.answer).includes(value.trim());
+      }
+      await finishAnswer(correct, value, usedSynonym ? (current.note ?? null) : null);
+    },
+    [current, dataset.wordsById, feedback, finishAnswer, synonymIndex],
+  );
+
+  const next = useCallback(() => {
     setFeedback(null);
     setIndex((value) => value + 1);
-  };
+  }, []);
 
-  const restart = (overrideQuestions?: Question[]) => {
-    setQuestions(overrideQuestions ?? generateQuiz(dataset, { mode, count, scope, seed: `${seed}-${Date.now()}`, stats }));
-    setIndex(0);
-    setFeedback(null);
-    setCorrectCount(0);
-    setWrong([]);
-  };
+  const restart = useCallback(
+    (override?: Question[]) => {
+      setOverrideQuestions(
+        override ??
+          generateQuiz(dataset, {
+            mode,
+            count,
+            scope,
+            seed: `${seed}-${Date.now()}`,
+            stats,
+          }),
+      );
+      setIndex(0);
+      setFeedback(null);
+      setCorrectCount(0);
+      setWrong([]);
+    },
+    [count, dataset, mode, scope, seed, stats],
+  );
 
-  const redoWrong = () => {
+  const redoWrong = useCallback(() => {
     if (wrong.length === 0) return;
-    setQuestions(wrong);
+    setOverrideQuestions(wrong);
     setIndex(0);
     setFeedback(null);
     setCorrectCount(0);
     setWrong([]);
-  };
+  }, [wrong]);
 
   const summary: PracticeSummary | null =
     questions.length > 0 && index >= questions.length
