@@ -156,3 +156,29 @@
 
 ### D-035 收藏
 - 收藏以 `itemKey`（`word:ID` / `counter:ID`）儲存，可在閃卡、單字詳情切換，並可作為練習範圍（單字部分）。量詞的收藏同樣會記錄，但本版量詞題的範圍以類別為主。
+
+## M9：打磨（深色模式、無障礙、動畫、PWA 更新、效能）
+
+### D-036 深色模式與實心按鈕的對比
+- 原本 `bg-primary text-white` 在深色模式（主色為淺藍 #93b4e8）只有 2.11 對比，Lighthouse 判為不合格。
+- 新增 `--color-on-primary / on-accent / on-success / on-danger` token：淺色主題為白字，深色主題為深墨字，深淺主題都能達到 WCAG AA。
+- 同樣修正主色調為 `#b23f31`（按鈕用的朱色），讓白字達到 4.5:1。
+
+### D-037 清除全部資料的範圍
+- 規格說「清除全部資料（需二次確認）」。實作清除所有使用者資料表（卡片、複習紀錄、練習紀錄、錯題本、收藏、牌組），
+  但保留「設定」（偏好而非學習資料）與 meta 的版本欄位；meta 的 lastExportAt／sessionCount／學習日統計歸零。
+- 理由：清除後不應讓已完成引導的使用者重新走一次引導，且使用者調整過的每日份量屬於偏好設定。
+
+### D-038 路由層級程式碼分割
+- 統計、設定、量詞、牌組、錯題本、單字詳情以 `React.lazy` 動態載入，附載入中的 fallback，避免空白畫面。
+- 首屏 JS 由 194 KB 降至 157 KB（gzip）。
+
+### D-039 無障礙修正
+- 修正 `nested-interactive`（標題列的「設定」原本是 button 包住連結，改為單一 NavLink）。
+- 修正 `aria-prohibited-attr`（引導步驟指示器改用 sr-only 文字而非在 div 上放 aria-label）。
+- 新增 `public/robots.txt`，讓 SEO 稽核滿分。
+- 以 axe-core 對 10 個畫面 × 兩種主題做自動化掃描，並加入 CI 可執行的 e2e 測試。
+
+### D-040 PWA 更新流程
+- Service Worker 註冊使用 `prompt` 模式，`onNeedRefresh` 只發出事件讓 AppShell 顯示提示列；不呼叫 `updateSW()` 自動重整。
+- e2e 驗證：顯示提示後仍在同一輪閃卡、URL 不變，只有使用者按下「重新載入」才會重整。

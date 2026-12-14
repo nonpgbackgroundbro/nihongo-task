@@ -34,7 +34,7 @@ export function CounterPage() {
             aria-selected={tab === key}
             className={cx(
               'min-h-11 flex-1 rounded-xl text-sm font-semibold',
-              tab === key ? 'bg-primary text-white' : 'bg-surface-2 text-ink',
+              tab === key ? 'bg-primary text-[var(--color-on-primary)]' : 'bg-surface-2 text-ink',
             )}
             onClick={() => setTab(key)}
           >

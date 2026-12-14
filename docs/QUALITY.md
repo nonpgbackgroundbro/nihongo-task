@@ -1,0 +1,70 @@
+# 品質實測紀錄
+
+本文件保存每個里程碑的實測數字，作為第 13 節的證據。所有數字都是在 `npm run build` 後、以 `npm run preview`（http://localhost:4188）服務的 production build 上量測。
+
+## Lighthouse（行動裝置模擬）
+
+指令：
+
+```bash
+npm run build && npm run preview
+npx lighthouse http://localhost:4188/ \
+  --only-categories=performance,accessibility,best-practices,seo \
+  --form-factor=mobile --screenEmulation.mobile --throttling-method=simulate \
+  --chrome-flags="--headless=new --no-sandbox" --output=json --quiet
+```
+
+| 類別 | 分數（門檻） | 連續兩次實測 |
+|---|---|---|
+| Performance | ≥ 90 | **97 / 97** |
+| Accessibility | ≥ 95 | **100 / 100** |
+| Best Practices | — | **100 / 100** |
+| SEO | — | **100 / 100** |
+
+核心指標（兩次一致）：FCP 0.8 s、LCP 2.6 s、TBT 0 ms、CLS 0。
+
+> 註：Lighthouse 12 已移除 PWA 類別，「可安裝」改以 e2e 檢查 manifest（`zh-Hant`、`standalone`、maskable 圖示、192/512 圖示）與 Service Worker 預快取（`index.html`、`data/words.json`、`data/counters.json`）驗證，見 `e2e/pwa.spec.ts`。
+
+## 首屏 JS 大小（gzip，不含資料 JSON）
+
+| 檔案 | gzip |
+|---|---:|
+| 主入口 `assets/index-*.js` | **156.7 KB** |
+| 樣式 `assets/index-*.css` | 5.1 KB |
+| 合計首屏 | **161.8 KB** |
+| 門檻 | ≤ 250 KB |
+
+其餘路由以動態載入拆包（皆不計入首屏）：`SettingsPage` 30.6 KB、`StatsPage` 3.4 KB、`WordDetailPage` 2.2 KB、`CounterPage` 1.5 KB、`DecksPage` 1.5 KB、`WrongbookPage` 1.4 KB。
+
+資料 JSON（離線預快取，不算 JS）：`words.json` 364 KB、`counters.json` 32 KB、`data-meta.json` 0.8 KB。
+
+## 測試
+
+| 類型 | 指令 | 結果 |
+|---|---|---|
+| 邏輯（Vitest） | `npm test` | 88 passed / 88 |
+| 端對端（Playwright，手機 390×844 與桌機 1280×800） | `npm run test:e2e` | 74 passed / 74 |
+| 資料驗證 | `npm run data:validate` | 0 error / 0 warning |
+| 建置 | `npm run build` | 成功 |
+
+## 無障礙
+
+- 以 axe-core（WCAG 2.0/2.1 A + AA）掃描 10 個主要畫面 × 淺色／深色主題，皆 0 違規（`e2e/a11y.spec.ts`）。
+- 以 Lighthouse 驗證，Accessibility 100。
+- 鍵盤操作（空白鍵翻面、1–4 評分、撤銷、Tab 順序）、aria-live 回饋、圖示按鈕 aria-label 皆有自動化測試。
+- 正確／錯誤一律以「圖示＋文字＋顏色」三重呈現。
+
+## 截圖
+
+`docs/screenshots/` 內含每個里程碑的主要畫面截圖，檔名 `{序號}-{畫面}-{mobile|desktop}.png`：
+
+- `mobile` = 390×844（deviceScaleFactor 2）
+- `desktop` = 1280×800
+- 序號 30 以後為深色模式
+
+重跑截圖：
+
+```bash
+npm run build && npm run preview     # 另一個終端
+SEED_DEMO=1 SCREENSHOT_STEPS='[{"name":"01-home","hash":"/","wait":1500}]' node tools/screenshots.mjs
+```

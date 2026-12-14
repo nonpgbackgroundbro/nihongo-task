@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import type { ReactNode } from 'react';
-import { IconButton } from '../ui/primitives';
 import { useStore } from '../app/store';
 import { applyTheme } from '../app/theme';
 
@@ -86,11 +85,15 @@ export function AppShell({ children }: { children: ReactNode }) {
             <NavLink to="/counters" className="rounded-xl px-3 py-2 text-sm font-semibold text-primary hover:bg-primary-soft">
               量詞
             </NavLink>
-            <IconButton label="設定" aria-current={location.pathname === '/settings' ? 'page' : undefined}>
-              <NavLink to="/settings" aria-label="設定" className="flex size-11 items-center justify-center">
-                <span aria-hidden>⚙️</span>
-              </NavLink>
-            </IconButton>
+            <NavLink
+              to="/settings"
+              aria-label="設定"
+              title="設定"
+              aria-current={location.pathname === '/settings' ? 'page' : undefined}
+              className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-ink transition-colors hover:bg-primary-soft"
+            >
+              <span aria-hidden>⚙️</span>
+            </NavLink>
           </div>
         </div>
       </header>
@@ -100,7 +103,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span>有新版本可以使用。</span>
             <button
               type="button"
-              className="min-h-11 rounded-lg bg-primary px-3 font-semibold text-white"
+              className="min-h-11 rounded-lg bg-primary px-3 font-semibold text-[var(--color-on-primary)]"
               onClick={() => window.location.reload()}
             >
               重新載入

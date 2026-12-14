@@ -184,7 +184,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         </p>
         <button
           type="button"
-          className="min-h-11 rounded-xl bg-primary px-4 text-sm font-semibold text-white"
+          className="min-h-11 rounded-xl bg-primary px-4 text-sm font-semibold text-[var(--color-on-primary)]"
           onClick={() => window.location.reload()}
         >
           重新載入

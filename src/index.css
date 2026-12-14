@@ -21,7 +21,7 @@
   --color-primary: #2f4a7a;
   --color-primary-soft: #e3e9f4;
   --color-primary-ink: #22375c;
-  --color-accent: #c0483a;
+  --color-accent: #b23f31;
   --color-accent-soft: #f8e5e1;
   --color-success: #1f6b45;
   --color-success-soft: #dff0e6;
@@ -29,6 +29,12 @@
   --color-danger-soft: #f8e0dd;
   --color-warning: #8a5a12;
   --color-warning-soft: #f7ecd6;
+
+  /* 實心按鈕上的文字色；深色模式為淺底深字，確保對比 */
+  --color-on-primary: #ffffff;
+  --color-on-accent: #ffffff;
+  --color-on-success: #ffffff;
+  --color-on-danger: #ffffff;
 }
 
 :root {
@@ -55,6 +61,11 @@
   --color-danger-soft: #3a2321;
   --color-warning: #e6bd7a;
   --color-warning-soft: #33291a;
+
+  --color-on-primary: #101a2c;
+  --color-on-accent: #2a1210;
+  --color-on-success: #0d2018;
+  --color-on-danger: #2a1210;
 }
 
 html {
@@ -62,6 +73,9 @@ html {
   color: var(--color-ink);
   -webkit-text-size-adjust: 100%;
 }
+
+/* 實心色塊按鈕：文字色由 token 決定，深淺主題都能達到 AA */
+.bg-primary.bg-primary-solid { color: var(--color-on-primary); }
 
 body {
   margin: 0;

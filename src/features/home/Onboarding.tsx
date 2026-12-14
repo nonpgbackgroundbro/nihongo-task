@@ -36,7 +36,10 @@ export function Onboarding({ onDone, onStart }: { onDone: () => void; onStart: (
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center gap-2" aria-label={`步驟 ${step + 1} / ${STEPS.length}`}>
+      <div className="flex items-center gap-2">
+        <span className="sr-only" aria-live="polite">
+          步驟 {step + 1} / {STEPS.length}
+        </span>
         {STEPS.map((_, index) => (
           <span
             key={index}

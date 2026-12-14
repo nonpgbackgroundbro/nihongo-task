@@ -107,7 +107,7 @@ export function LibraryPage() {
           aria-selected={tab === 'words'}
           className={cx(
             'min-h-11 flex-1 rounded-xl text-sm font-semibold',
-            tab === 'words' ? 'bg-primary text-white' : 'bg-surface-2 text-ink',
+            tab === 'words' ? 'bg-primary text-[var(--color-on-primary)]' : 'bg-surface-2 text-ink',
           )}
           onClick={() => setTab('words')}
         >
@@ -119,7 +119,7 @@ export function LibraryPage() {
           aria-selected={tab === 'counters'}
           className={cx(
             'min-h-11 flex-1 rounded-xl text-sm font-semibold',
-            tab === 'counters' ? 'bg-primary text-white' : 'bg-surface-2 text-ink',
+            tab === 'counters' ? 'bg-primary text-[var(--color-on-primary)]' : 'bg-surface-2 text-ink',
           )}
           onClick={() => setTab('counters')}
         >
@@ -307,6 +307,7 @@ export function LibraryPage() {
                   顯示更多（還有 {results.length - visible} 筆）
                 </Button>
               ) : null}
+              {selectMode ? <div className="h-16" aria-hidden /> : null}
             </>
           )}
         </>

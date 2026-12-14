@@ -7,11 +7,11 @@ export function cx(...values: (string | false | null | undefined)[]) {
 type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'accent';
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-primary text-white hover:opacity-95 active:opacity-90',
+  primary: 'bg-primary text-[var(--color-on-primary)] hover:opacity-95 active:opacity-90',
   secondary: 'bg-surface-2 text-ink border border-line hover:bg-primary-soft',
   ghost: 'bg-transparent text-primary hover:bg-primary-soft',
-  danger: 'bg-danger text-white hover:opacity-95',
-  accent: 'bg-accent text-white hover:opacity-95',
+  danger: 'bg-danger text-[var(--color-on-danger)] hover:opacity-95',
+  accent: 'bg-accent text-[var(--color-on-accent)] hover:opacity-95',
 };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

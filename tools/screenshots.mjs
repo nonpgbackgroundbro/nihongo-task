@@ -118,6 +118,14 @@ async function run() {
           }
         }
       }
+      if (step.dark) {
+        await page.evaluate(() => {
+          document.documentElement.classList.add('dark');
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#10151f');
+        });
+        await page.waitForTimeout(300);
+      }
       const file = join(OUT, `${step.name}-${viewport.name}.png`);
       await page.screenshot({ path: file, fullPage: step.fullPage ?? false });
       console.log(`saved ${file}`);

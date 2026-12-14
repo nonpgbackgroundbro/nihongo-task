@@ -251,10 +251,16 @@ export async function ensureCard(
   return fresh;
 }
 
+/**
+ * 清除全部「使用者資料」。設定與 meta 的版本資訊會保留：
+ * 設定是偏好而非學習資料，且使用者已看過的引導不應重來。
+ */
 export async function clearAllData(database: NihongoDatabase = db): Promise<void> {
+  const { getMeta, saveMeta, ensureDefaults } = await import('./database');
+  const meta = await getMeta(database);
   await database.transaction(
     'rw',
-    [database.cards, database.reviewLog, database.attempts, database.wrongbook, database.stars, database.decks, database.settings, database.meta],
+    [database.cards, database.reviewLog, database.attempts, database.wrongbook, database.stars, database.decks, database.meta],
     async () => {
       await Promise.all([
         database.cards.clear(),
@@ -263,11 +269,20 @@ export async function clearAllData(database: NihongoDatabase = db): Promise<void
         database.wrongbook.clear(),
         database.stars.clear(),
         database.decks.clear(),
-        database.settings.clear(),
         database.meta.clear(),
       ]);
     },
   );
-  const { ensureDefaults } = await import('./database');
   await ensureDefaults(database);
+  await saveMeta(
+    {
+      schemaVersion: meta.schemaVersion,
+      dataVersion: meta.dataVersion,
+      lastExportAt: null,
+      protectionsBalance: 0,
+      sessionCount: 0,
+      lastStudyDay: null,
+    },
+    database,
+  );
 }

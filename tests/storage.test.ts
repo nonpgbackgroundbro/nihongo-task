@@ -210,7 +210,9 @@ describe('匯出與匯入', () => {
 
     await clearAllData(database);
     expect(await getCards(database)).toHaveLength(0);
-    expect((await getSettings(database)).newPerDay).toBe(10);
+    // 設定屬於偏好而非學習資料，清除後保留
+    expect((await getSettings(database)).newPerDay).toBe(25);
+    expect((await getMeta(database)).lastExportAt).toBeNull();
 
     const result = await importBackup(JSON.parse(JSON.stringify(backup)), database);
     expect(result.ok).toBe(true);
