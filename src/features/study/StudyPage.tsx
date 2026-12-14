@@ -5,11 +5,11 @@ import { Alert, Button, Card, EmptyState, IconButton, ProgressBar } from '../../
 import { useStudySession } from './useStudySession';
 import { Flashcard } from './Flashcard';
 import { DeckPickerDialog } from '../library/DeckPickerDialog';
-import { toggleStar } from '../../db/repository';
+import { addToWrongbook, toggleStar } from '../../db/repository';
 import { SESSION_SIZE } from '../../domain/constants';
 
 export function StudyPage() {
-  const { dataset, settings, scheduler, stars, cardsByItem, refresh } = useStore();
+  const { dataset, settings, scheduler, stars, cardsByItem, wrongbook, refresh } = useStore();
   const session = useStudySession();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
@@ -156,6 +156,12 @@ export function StudyPage() {
           await refresh();
         }}
         onAddToDeck={() => setDeckTarget(itemKey)}
+        onAddToWrongbook={async () => {
+          await addToWrongbook(current.itemType, current.itemId, 'meaning', new Date());
+          await refresh();
+        }}
+        onUndo={() => void session.undo()}
+        inWrongbook={wrongbook.some((row) => row.itemKey === itemKey && row.resolvedAt === null)}
         onGrade={grade}
       />
 

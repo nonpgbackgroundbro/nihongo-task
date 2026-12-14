@@ -331,9 +331,15 @@ function pickCounterFormDistractors(
 }
 
 const KANA_ONLY_RE = /^[ぁ-ゖァ-ヺー]+$/;
+const KANJI_RE = /[\u3400-\u9fff々]/;
 
 export function isKanaReading(reading: string): boolean {
   return KANA_ONLY_RE.test(reading);
+}
+
+/** 詞形是否含漢字；讀音題只考「漢字 → 讀音」。 */
+export function hasKanji(jp: string): boolean {
+  return KANJI_RE.test(jp);
 }
 
 function filterWords(words: readonly Word[], scope: QuizScope, mode: QuizMode): Word[] {
@@ -346,8 +352,14 @@ function filterWords(words: readonly Word[], scope: QuizScope, mode: QuizMode): 
     pool = pool.filter((word) => word.lesson >= min && word.lesson <= max);
   }
   if (mode === 'reading') {
+    // 規格：kanaOnly 與無漢字者不出讀音題
     pool = pool.filter(
-      (word) => !word.kanaOnly && word.jp !== word.reading && !word.boundForm && isKanaReading(word.reading),
+      (word) =>
+        !word.kanaOnly &&
+        word.jp !== word.reading &&
+        !word.boundForm &&
+        hasKanji(word.jp) &&
+        isKanaReading(word.reading),
     );
   }
   if (mode === 'listen' || mode === 'dictation') pool = pool.filter((word) => !word.boundForm);

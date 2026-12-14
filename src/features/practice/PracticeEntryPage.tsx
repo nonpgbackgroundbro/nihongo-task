@@ -16,6 +16,8 @@ export function PracticeEntryPage() {
   const [mode, setMode] = useState<QuizMode>((params.get('mode') as QuizMode) ?? 'jp2zh');
   const [scope, setScope] = useState('all');
   const [lesson, setLesson] = useState(1);
+  const [rangeMin, setRangeMin] = useState(settings.lessonMin);
+  const [rangeMax, setRangeMax] = useState(settings.lessonMax);
   const [deckId, setDeckId] = useState(decks[0]?.id ?? '');
   const [count, setCount] = useState<(typeof COUNTS)[number]>(10);
 
@@ -45,8 +47,8 @@ export function PracticeEntryPage() {
       }
     } else if (scope === 'lessons') {
       search.set('scope', 'lessons');
-      search.set('lessonMin', String(settings.lessonMin));
-      search.set('lessonMax', String(settings.lessonMax));
+      search.set('lessonMin', String(rangeMin));
+      search.set('lessonMax', String(rangeMax));
     } else if (scope === 'lesson') {
       search.set('scope', 'lesson');
       search.set('value', String(lesson));
@@ -127,6 +129,40 @@ export function PracticeEntryPage() {
                 {option.label}
               </label>
             ))}
+            {scope === 'lessons' ? (
+              <div className="flex flex-col gap-3 rounded-xl bg-surface-2 px-3 py-3">
+                <label className="flex flex-col gap-1 text-xs">
+                  <span className="font-semibold">從第 {rangeMin} 課</span>
+                  <input
+                    type="range"
+                    min={1}
+                    max={18}
+                    value={rangeMin}
+                    onChange={(event) => {
+                      const value = Number(event.target.value);
+                      setRangeMin(value);
+                      if (value > rangeMax) setRangeMax(value);
+                    }}
+                    aria-label="課範圍起始"
+                  />
+                </label>
+                <label className="flex flex-col gap-1 text-xs">
+                  <span className="font-semibold">到第 {rangeMax} 課</span>
+                  <input
+                    type="range"
+                    min={1}
+                    max={18}
+                    value={rangeMax}
+                    onChange={(event) => {
+                      const value = Number(event.target.value);
+                      setRangeMax(value);
+                      if (value < rangeMin) setRangeMin(value);
+                    }}
+                    aria-label="課範圍結束"
+                  />
+                </label>
+              </div>
+            ) : null}
             {scope === 'lesson' ? (
               <label className="flex items-center gap-2 text-sm">
                 <span>第</span>

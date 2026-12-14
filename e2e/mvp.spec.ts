@@ -50,6 +50,31 @@ test.describe('MVP 關卡：開啟 → 複習 → 重新整理 → 進度還在'
     expect(errors).toEqual([]);
   });
 
+  test('可從卡片直接加入錯題本，並以 Z 鍵撤銷評分', async ({ page }) => {
+    const errors = collectErrors(page);
+    await resetApp(page);
+    await page.goto('/#/study');
+    await page.waitForTimeout(800);
+    await expect(page.getByText('本輪最多', { exact: false })).toBeVisible();
+
+    await page.getByRole('button', { name: '加入錯題本' }).click();
+    await expect(page.getByRole('button', { name: '已在錯題本' })).toBeDisabled();
+    await page.goto('/#/wrongbook');
+    await expect(page.getByText('錯題本是空的')).toHaveCount(0);
+    await expect(page.getByText('答錯 0 次')).toBeVisible();
+
+    await page.goto('/#/study');
+    await page.waitForTimeout(700);
+    await page.getByRole('button', { name: '顯示答案' }).click();
+    await page.getByRole('button', { name: /^3\. 記得/ }).click();
+    await page.waitForTimeout(250);
+    await expect(page.getByText('第 2 /', { exact: false })).toBeVisible();
+    await page.keyboard.press('z');
+    await page.waitForTimeout(350);
+    await expect(page.getByText('第 1 /', { exact: false })).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
   test('單字庫可搜尋並開啟詳情', async ({ page }) => {
     const errors = collectErrors(page);
     await resetApp(page);

@@ -143,6 +143,34 @@ export async function recordAttempt(
   });
 }
 
+/** 從卡片直接加入錯題本。 */
+export async function addToWrongbook(
+  itemType: ItemType,
+  itemId: string,
+  errorType: ErrorType,
+  now: Date,
+  database: NihongoDatabase = db,
+): Promise<WrongbookRecord> {
+  const itemKey = `${itemType}:${itemId}`;
+  const existing = await database.wrongbook.get(itemKey);
+  const next: WrongbookRecord = existing
+    ? { ...existing, resolvedAt: null, errorType, lastWrongAt: now.getTime() }
+    : {
+        itemKey,
+        itemType,
+        itemId,
+        errorType,
+        addedAt: now.getTime(),
+        lastWrongAt: now.getTime(),
+        wrongCount: 0,
+        streakCorrect: 0,
+        resolvedAt: null,
+        notes: '手動加入',
+      };
+  await database.wrongbook.put(next);
+  return next;
+}
+
 export async function getWrongbook(
   options: { includeResolved?: boolean; errorType?: ErrorType } = {},
   database: NihongoDatabase = db,

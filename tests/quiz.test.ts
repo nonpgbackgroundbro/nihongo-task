@@ -13,7 +13,7 @@ import {
   pickReadingDistractors,
   pickZhDistractors,
 } from '../src/domain/distractors';
-import { generateQuiz, isKanaReading, QUIZ_MODES, type QuizMode } from '../src/domain/quiz';
+import { generateQuiz, hasKanji, isKanaReading, QUIZ_MODES, type QuizMode } from '../src/domain/quiz';
 import type { Word } from '../src/domain/types';
 import { buildAttemptStats, computeWeight } from '../src/domain/weights';
 
@@ -27,7 +27,7 @@ describe('屬性測試：所有 1119 字 × 每種選擇題型', () => {
     it(`${mode}：恰好 4 個互不重複選項、正解恰出現一次`, () => {
       const failures: string[] = [];
       for (const word of words) {
-        if (mode === 'reading' && (word.kanaOnly || word.boundForm || !isKanaReading(word.reading))) continue;
+        if (mode === 'reading' && (word.kanaOnly || word.boundForm || !hasKanji(word.jp) || !isKanaReading(word.reading))) continue;
         if ((mode === 'listen' || mode === 'dictation') && word.boundForm) continue;
         for (let round = 0; round < 2; round += 1) {
           const [question] = generateQuiz(
@@ -116,7 +116,7 @@ describe('屬性測試：所有 1119 字 × 每種選擇題型', () => {
     const rng = createRng('reading-check');
     let mutationShortfalls = 0;
     for (const word of words) {
-      if (word.kanaOnly || word.boundForm || !isKanaReading(word.reading)) continue;
+      if (word.kanaOnly || word.boundForm || !hasKanji(word.jp) || !isKanaReading(word.reading)) continue;
       const options = pickReadingDistractors(word, { words, maxLesson: 18, rng }, 3);
       if (options.length !== 3) failures.push(`${word.id}: 干擾項數 ${options.length}`);
       if (new Set(options).size !== options.length) failures.push(`${word.id}: 干擾項重複`);
@@ -139,7 +139,26 @@ describe('屬性測試：所有 1119 字 × 每種選擇題型', () => {
   });
 
   it('讀音題只出有漢字且非 kanaOnly 的單字', () => {
-    const pool = words.filter((word) => !word.kanaOnly);
+    const eligible = words.filter(
+      (word) => !word.kanaOnly && hasKanji(word.jp) && !word.boundForm && isKanaReading(word.reading),
+    );
+    expect(eligible.length).toBeGreaterThan(600);
+    // 不含漢字的詞形（例：CD、ATM、たばこ）一律不出讀音題
+    for (const id of ['L01-0084', 'L02-0041', 'L09-0032', 'L12-0017']) {
+      const word = words.find((entry) => entry.id === id)!;
+      expect(hasKanji(word.jp)).toBe(false);
+      const questions = generateQuiz(
+        { words, counters },
+        {
+          mode: 'reading',
+          count: 5,
+          scope: { lessons: null, wordIds: [word.id], counterCats: null },
+          seed: `excl-${id}`,
+          stats: emptyStats,
+        },
+      );
+      expect(questions).toHaveLength(0);
+    }
     const questions = generateQuiz(
       { words, counters },
       {
@@ -152,9 +171,9 @@ describe('屬性測試：所有 1119 字 × 每種選擇題型', () => {
     );
     expect(questions).toHaveLength(50);
     for (const question of questions) {
-      const word = pool.find((entry) => entry.id === question.itemId)!;
-      expect(word).toBeTruthy();
+      const word = words.find((entry) => entry.id === question.itemId)!;
       expect(word.kanaOnly).toBe(false);
+      expect(hasKanji(word.jp)).toBe(true);
     }
   });
 

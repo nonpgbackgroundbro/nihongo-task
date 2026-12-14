@@ -68,6 +68,8 @@ export async function completeStudyRound(page: Page, maxGradings = 40): Promise<
 }
 
 export async function goToTab(page: Page, name: string) {
-  await page.getByRole('navigation', { name: '主要分頁' }).getByRole('link', { name }).click();
-  await page.waitForTimeout(150);
+  const link = page.getByRole('navigation', { name: '主要分頁' }).getByRole('link', { name });
+  await link.click();
+  await expect(link).toHaveAttribute('aria-current', 'page');
+  await page.waitForTimeout(120);
 }

@@ -21,6 +21,9 @@ export interface FlashcardProps {
   onToggleStar: () => void;
   onGrade: (grade: GradeValue) => void;
   onAddToDeck: () => void;
+  onAddToWrongbook: () => void;
+  onUndo: () => void;
+  inWrongbook: boolean;
   busy?: boolean;
 }
 
@@ -36,6 +39,9 @@ export function Flashcard({
   onToggleStar,
   onGrade,
   onAddToDeck,
+  onAddToWrongbook,
+  onUndo,
+  inWrongbook,
   busy,
 }: FlashcardProps) {
   const [flipped, setFlipped] = useState(false);
@@ -81,6 +87,11 @@ export function Flashcard({
         }
         return;
       }
+      if (event.key === 'z' || event.key === 'Z') {
+        event.preventDefault();
+        onUndo();
+        return;
+      }
       if (!flipped) return;
       const map: Record<string, GradeValue> = { '1': 1, '2': 2, '3': 3, '4': 4 };
       const grade = map[event.key];
@@ -91,7 +102,7 @@ export function Flashcard({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [flipped, onGrade]);
+  }, [flipped, onGrade, onUndo]);
 
   return (
     <div className="flex flex-col gap-3">
@@ -146,6 +157,13 @@ export function Flashcard({
           </IconButton>
           <IconButton label="加入牌組" onClick={onAddToDeck}>
             <span aria-hidden>＋🗂</span>
+          </IconButton>
+          <IconButton
+            label={inWrongbook ? '已在錯題本' : '加入錯題本'}
+            onClick={onAddToWrongbook}
+            disabled={inWrongbook}
+          >
+            <span aria-hidden>{inWrongbook ? '✅' : '📝'}</span>
           </IconButton>
         </div>
       </Card>

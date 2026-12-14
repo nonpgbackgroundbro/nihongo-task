@@ -85,9 +85,16 @@ test.describe('無障礙與深淺主題', () => {
     await page.keyboard.press('3');
     await page.waitForTimeout(200);
     await expect(page.getByText('第 2 /', { exact: false })).toBeVisible();
-    // 撤銷（Z 或按鈕）
+    // 撤銷：Z 鍵
+    await page.keyboard.press('z');
+    await page.waitForTimeout(400);
+    await expect(page.getByText('第 1 /', { exact: false })).toBeVisible();
+    // 評分後再以按鈕撤銷
+    await page.keyboard.press('Space');
+    await page.keyboard.press('4');
+    await page.waitForTimeout(200);
     await page.getByRole('button', { name: '撤銷上一張評分' }).click();
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(400);
     await expect(page.getByText('第 1 /', { exact: false })).toBeVisible();
   });
 
