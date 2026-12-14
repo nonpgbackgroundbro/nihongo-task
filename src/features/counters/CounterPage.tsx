@@ -6,7 +6,7 @@ import { useSpeech, speechTextForReading } from '../speech';
 import type { CounterItem } from '../../domain/types';
 
 export function CounterPage() {
-  const { dataset, settings } = useStore();
+  const { dataset, settings, updateSettings } = useStore();
   const speech = useSpeech();
   const navigate = useNavigate();
   const [params] = useSearchParams();
@@ -95,10 +95,7 @@ export function CounterPage() {
               type="checkbox"
               className="size-5"
               checked={settings.countersEnabled}
-              onChange={async () => {
-                const { saveSettings } = await import('../../db/database');
-                await saveSettings({ countersEnabled: !settings.countersEnabled });
-              }}
+              onChange={(event) => void updateSettings({ countersEnabled: event.target.checked })}
             />
             把量詞加入每日複習（每日上限 {settings.counterNewPerDay} 張）
           </label>

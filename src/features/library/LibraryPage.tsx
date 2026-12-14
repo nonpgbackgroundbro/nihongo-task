@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import * as wanakana from 'wanakana';
 import { useStore } from '../../app/store';
 import { Badge, Button, Card, EmptyState, cx } from '../../ui/primitives';
+import { DeckPickerDialog } from './DeckPickerDialog';
 import type { Word } from '../../domain/types';
 import { classifyMastery, type Mastery } from '../../domain/mastery';
 import { POS_VALUES } from '../../domain/types';
@@ -77,6 +78,9 @@ export function LibraryPage() {
   const [filters, setFilters] = useState<LibraryFilters>(DEFAULT_FILTERS);
   const [visible, setVisible] = useState(60);
   const [tab, setTab] = useState<'words' | 'counters'>('words');
+  const [selectMode, setSelectMode] = useState(false);
+  const [selected, setSelected] = useState<string[]>([]);
+  const [deckOpen, setDeckOpen] = useState(false);
 
   const results = useMemo(
     () =>
@@ -231,9 +235,20 @@ export function LibraryPage() {
                 清除篩選
               </Button>
             </div>
-            <p className="text-xs text-ink-soft" aria-live="polite">
-              共 {results.length} 筆符合
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs text-ink-soft" aria-live="polite">
+                共 {results.length} 筆符合
+              </p>
+              <Button
+                variant={selectMode ? 'primary' : 'secondary'}
+                onClick={() => {
+                  setSelectMode((value) => !value);
+                  setSelected([]);
+                }}
+              >
+                {selectMode ? '結束選取' : '多選加入牌組'}
+              </Button>
+            </div>
           </Card>
 
           {results.length === 0 ? (
@@ -243,10 +258,46 @@ export function LibraryPage() {
               <ul className="flex flex-col gap-2">
                 {shown.map((word) => (
                   <li key={word.id}>
-                    <WordRow word={word} />
+                    {selectMode ? (
+                      <label className="flex items-center gap-3 rounded-[var(--radius-card)] border border-line bg-surface px-3 py-3">
+                        <input
+                          type="checkbox"
+                          className="size-5"
+                          checked={selected.includes(word.id)}
+                          onChange={(event) =>
+                            setSelected((previous) =>
+                              event.target.checked
+                                ? [...previous, word.id]
+                                : previous.filter((id) => id !== word.id),
+                            )
+                          }
+                          aria-label={`選取 ${word.jp}`}
+                        />
+                        <span className="min-w-0 flex-1">
+                          <WordRowContent word={word} />
+                        </span>
+                      </label>
+                    ) : (
+                      <WordRow word={word} />
+                    )}
                   </li>
                 ))}
               </ul>
+
+              {selectMode ? (
+                <div className="sticky bottom-20 z-20 flex flex-wrap items-center gap-2 rounded-xl border border-primary bg-primary-soft px-3 py-2 text-sm text-primary-ink">
+                  <span className="font-semibold">已選 {selected.length} 筆</span>
+                  <Button
+                    onClick={() => setDeckOpen(true)}
+                    disabled={selected.length === 0}
+                  >
+                    加入牌組
+                  </Button>
+                  <Button variant="ghost" onClick={() => setSelected([])} disabled={selected.length === 0}>
+                    清除選取
+                  </Button>
+                </div>
+              ) : null}
               {visible < results.length ? (
                 <Button variant="secondary" block onClick={() => setVisible((value) => value + 80)}>
                   顯示更多（還有 {results.length - visible} 筆）
@@ -256,11 +307,28 @@ export function LibraryPage() {
           )}
         </>
       )}
+
+      <DeckPickerDialog
+        open={deckOpen}
+        onClose={() => setDeckOpen(false)}
+        itemKeys={selected.map((id) => `word:${id}`)}
+      />
     </div>
   );
 }
 
 export function WordRow({ word }: { word: Word }) {
+  return (
+    <Link
+      to={`/library/${word.id}`}
+      className="flex items-center gap-3 rounded-[var(--radius-card)] border border-line bg-surface px-3 py-3"
+    >
+      <WordRowContent word={word} />
+    </Link>
+  );
+}
+
+export function WordRowContent({ word }: { word: Word }) {
   const { cardsByItem, settings, stars } = useStore();
   const cards = cardsByItem.get(word.id) ?? [];
   const mastery = classifyMastery(cards, settings.enabledDirections);
@@ -271,26 +339,23 @@ export function WordRow({ word }: { word: Word }) {
     familiar: { text: '熟悉', tone: 'success' },
   };
   return (
-    <Link
-      to={`/library/${word.id}`}
-      className="flex items-center gap-3 rounded-[var(--radius-card)] border border-line bg-surface px-3 py-3"
-    >
-      <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex items-center gap-2">
+    <span className="flex items-center gap-3">
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="flex items-center gap-2">
           <span className="text-base font-semibold">
             <RubyText jp={word.jp} reading={word.reading} show={settings.showReading} />
           </span>
           {stars.has(`word:${word.id}`) ? <span aria-label="已收藏">★</span> : null}
           {leech ? <span aria-label="頑固字">🔥</span> : null}
-        </div>
+        </span>
         <span className="truncate text-sm text-ink-soft">
           第 {word.lesson} 課・{word.zh}
         </span>
-      </div>
-      <div className="flex shrink-0 flex-col items-end gap-1">
+      </span>
+      <span className="flex shrink-0 flex-col items-end gap-1">
         <Badge tone={masteryLabel[mastery].tone}>{masteryLabel[mastery].text}</Badge>
         <span className="text-xs text-ink-soft">{word.pos[0]}</span>
-      </div>
-    </Link>
+      </span>
+    </span>
   );
 }

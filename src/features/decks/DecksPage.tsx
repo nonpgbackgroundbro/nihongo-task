@@ -3,14 +3,12 @@ import { useNavigate } from 'react-router-dom';
 import { useStore } from '../../app/store';
 import { Alert, Button, Card, EmptyState, Field } from '../../ui/primitives';
 import { deleteDeck, saveDeck } from '../../db/repository';
-import { DeckPickerDialog } from '../library/DeckPickerDialog';
 
 export function DecksPage() {
   const { decks, dataset, refresh } = useStore();
   const navigate = useNavigate();
   const [newName, setNewName] = useState('');
   const [renaming, setRenaming] = useState<{ id: string; name: string } | null>(null);
-  const [addTo, setAddTo] = useState<string | null>(null);
 
   const create = async () => {
     const trimmed = newName.trim();
@@ -38,7 +36,7 @@ export function DecksPage() {
           </div>
         </Field>
         <p className="text-xs text-ink-soft">
-          牌組可作為練習範圍。v1 的每日 SRS 不會依牌組過濾。
+          建立後到「單字庫」按「多選加入牌組」挑選單字。牌組可作為練習範圍；v1 的每日 SRS 不會依牌組過濾。
         </p>
       </Card>
 
@@ -97,9 +95,6 @@ export function DecksPage() {
                       <Button variant="secondary" onClick={() => setRenaming({ id: deck.id, name: deck.name })}>
                         改名
                       </Button>
-                      <Button variant="secondary" onClick={() => setAddTo(deck.id)}>
-                        加入單字
-                      </Button>
                       <Button
                         variant="danger"
                         onClick={async () => {
@@ -135,13 +130,6 @@ export function DecksPage() {
         </ul>
       )}
 
-      {addTo ? (
-        <DeckPickerDialog
-          open
-          onClose={() => setAddTo(null)}
-          itemKeys={[]}
-        />
-      ) : null}
     </div>
   );
 }

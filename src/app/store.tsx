@@ -130,15 +130,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     };
   }, [reloadStatic, refresh]);
 
-  const updateSettings = useCallback(
-    async (patch: Partial<SettingsRecord>) => {
-      const next = await saveSettings(patch);
-      setSettingsState(next);
-    },
-    [],
-  );
+  // 立即更新畫面（樂觀更新），再寫入資料庫，避免勾選框在非同步寫入完成前被覆蓋回舊值。
+  const updateSettings = useCallback(async (patch: Partial<SettingsRecord>) => {
+    setSettingsState((previous) => (previous ? { ...previous, ...patch, id: 1 } : previous));
+    const next = await saveSettings(patch);
+    setSettingsState(next);
+  }, []);
 
   const updateMeta = useCallback(async (patch: Partial<MetaValues>) => {
+    setMetaState((previous) => (previous ? { ...previous, ...patch } : previous));
     const next = await (await import('../db/database')).saveMeta(patch);
     setMetaState(next);
   }, []);
