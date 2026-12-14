@@ -75,7 +75,7 @@ export function PracticeSessionPage() {
     const summary = practice.summary;
     return (
       <div className="flex flex-col gap-4">
-        <Card className="flex flex-col items-center gap-3 text-center">
+        <Card className="nt-pop flex flex-col items-center gap-3 text-center">
           <h2 className="text-lg font-bold">練習結算</h2>
           <p className="text-3xl font-bold text-primary">
             {summary.correct} / {summary.total}
@@ -246,7 +246,7 @@ export function PracticeSessionPage() {
 
       <div aria-live="polite">
         {feedback ? (
-          <Card className="flex flex-col gap-2">
+          <Card className={cx('nt-pop flex flex-col gap-2')}>
             <div className={cx('flex items-center gap-2 text-base font-bold', feedback.correct ? 'text-success' : 'text-danger')}>
               <span aria-hidden>{feedback.correct ? '✓' : '✕'}</span>
               {feedback.correct ? '答對了' : `答錯了，正確答案：${question.answer}`}

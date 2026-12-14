@@ -17,6 +17,7 @@ const VIEWPORTS = [
 
 const STEPS = JSON.parse(process.env.SCREENSHOT_STEPS ?? '[]');
 const SEED = process.env.SEED_DEMO === '1';
+const SEED_LEVEL = process.env.SEED_MODE ?? 'full';
 
 async function clearStorage(page) {
   await page.evaluate(async () => {
@@ -44,10 +45,11 @@ async function seedDemo(page) {
   await page.waitForTimeout(200);
 
   // 完成三輪閃卡，穿插答錯以產生頑固字與錯題
-  for (let round = 0; round < 3; round += 1) {
+  const rounds = SEED_LEVEL === 'light' ? 1 : 3;
+  for (let round = 0; round < rounds; round += 1) {
     await page.goto(`${BASE}/#/study`);
     await page.waitForTimeout(600);
-    for (let i = 0; i < 30; i += 1) {
+    for (let i = 0; i < (SEED_LEVEL === 'light' ? 3 : 30); i += 1) {
       if (await page.getByText('這一輪完成').count()) break;
       const reveal = page.getByRole('button', { name: '顯示答案' });
       if (await reveal.count()) {
@@ -61,6 +63,12 @@ async function seedDemo(page) {
       await page.waitForTimeout(50);
     }
     await page.waitForTimeout(500);
+  }
+
+  if (SEED_LEVEL === 'light') {
+    await page.goto(`${BASE}/#/`);
+    await page.waitForTimeout(500);
+    return;
   }
 
   // 練習 20 題，刻意錯一些以產生錯題本與弱點分析

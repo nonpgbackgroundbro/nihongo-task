@@ -63,7 +63,7 @@ export function StudyPage() {
     const summary = session.summary;
     return (
       <div className="flex flex-col gap-4">
-        <Card className="flex flex-col gap-3 text-center">
+        <Card className="nt-pop flex flex-col gap-3 text-center">
           <h2 className="text-lg font-bold">這一輪完成 🎉</h2>
           {summary ? (
             <>
