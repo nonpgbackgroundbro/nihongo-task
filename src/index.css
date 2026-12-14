@@ -1,0 +1,143 @@
+@import 'tailwindcss';
+
+/*
+  設計 token。暖白底、靛藍主色、朱色少量強調、日系文具感。
+  日文字體使用系統堆疊，不載入 webfont。
+*/
+@theme {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP',
+    'Noto Sans CJK JP', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --font-jp: 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif;
+
+  --radius-card: 16px;
+
+  --color-paper: #f7f3ea;
+  --color-surface: #fffdf8;
+  --color-surface-2: #f1ece0;
+  --color-line: #ddd5c5;
+  --color-ink: #23252c;
+  --color-ink-soft: #5b5f6b;
+  --color-primary: #2f4a7a;
+  --color-primary-soft: #e3e9f4;
+  --color-primary-ink: #22375c;
+  --color-accent: #c0483a;
+  --color-accent-soft: #f8e5e1;
+  --color-success: #1f6b45;
+  --color-success-soft: #dff0e6;
+  --color-danger: #a92b23;
+  --color-danger-soft: #f8e0dd;
+  --color-warning: #8a5a12;
+  --color-warning-soft: #f7ecd6;
+}
+
+:root {
+  --shadow-soft: 0 1px 2px rgb(35 37 44 / 0.06), 0 6px 20px rgb(35 37 44 / 0.08);
+  --shadow-raise: 0 2px 6px rgb(35 37 44 / 0.1), 0 12px 28px rgb(35 37 44 / 0.12);
+}
+
+:root.dark,
+.dark {
+  --color-paper: #10151f;
+  --color-surface: #1a2130;
+  --color-surface-2: #232c3d;
+  --color-line: #354054;
+  --color-ink: #e9ecf3;
+  --color-ink-soft: #a9b2c4;
+  --color-primary: #93b4e8;
+  --color-primary-soft: #22304a;
+  --color-primary-ink: #bcd2f5;
+  --color-accent: #ef8b78;
+  --color-accent-soft: #3a2622;
+  --color-success: #7fd6a4;
+  --color-success-soft: #1d332a;
+  --color-danger: #f09a90;
+  --color-danger-soft: #3a2321;
+  --color-warning: #e6bd7a;
+  --color-warning-soft: #33291a;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  min-height: 100dvh;
+  overscroll-behavior-y: none;
+}
+
+*:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.jp {
+  font-family: var(--font-jp);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+@keyframes nt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nt-pop {
+  0% {
+    transform: scale(0.96);
+  }
+  60% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.nt-fade-in {
+  animation: nt-fade-in 180ms ease-out;
+}
+
+.nt-pop {
+  animation: nt-pop 220ms ease-out;
+}
+
+.nt-flip {
+  animation: nt-fade-in 200ms ease-out;
+}
+
+/* 底部安全區 */
+.safe-bottom {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px));
+}
+
+.pt-safe {
+  padding-top: calc(env(safe-area-inset-top, 0px));
+}

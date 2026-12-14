@@ -1,0 +1,102 @@
+import { expect, test } from '@playwright/test';
+import { collectErrors, completeStudyRound, goToTab, resetApp } from './helpers';
+
+test.describe('MVP 關卡：開啟 → 複習 → 重新整理 → 進度還在', () => {
+  test('首次使用完成一輪閃卡，重新整理後進度仍在', async ({ page }) => {
+    const errors = collectErrors(page);
+    await resetApp(page, { skipOnboarding: false });
+
+    // 三步引導
+    await expect(page.getByRole('heading', { name: '歡迎使用 Nihongo Task' })).toBeVisible();
+    await page.getByRole('button', { name: '下一步' }).click();
+    await expect(page.getByRole('heading', { name: '設定每日份量與範圍' })).toBeVisible();
+    await page.getByRole('button', { name: '下一步' }).click();
+    await expect(page.getByRole('heading', { name: '開始第一輪' })).toBeVisible();
+    await page.getByRole('button', { name: '開始第一輪' }).click();
+
+    // 進入閃卡
+    await expect(page.getByText('本輪最多', { exact: false })).toBeVisible();
+    await expect(page.getByText('新卡').first()).toBeVisible();
+
+    // 正面日文大字，翻面後顯示中文
+    await page.getByRole('button', { name: '顯示答案' }).click();
+    await expect(page.getByText('名詞').first()).toBeVisible();
+
+    const gradings = await completeStudyRound(page);
+    expect(gradings).toBeGreaterThan(0);
+
+    await expect(page.getByText('這一輪完成')).toBeVisible();
+    const summaryText = await page.getByText(/共 \d+ 張/).first().textContent();
+    const reviewed = Number(summaryText?.match(/共 (\d+) 張/)?.[1] ?? '0');
+    expect(reviewed).toBe(gradings);
+
+    // 回首頁：今日進度與新卡額度正確反映
+    await goToTab(page, '首頁');
+    await expect(page.getByRole('img', { name: /今日進度/ })).toBeVisible();
+    const progressLabel = await page.getByRole('img', { name: /今日進度/ }).getAttribute('aria-label');
+    expect(progressLabel).toContain(String(gradings));
+    // 新字額度用滿 10、其餘排回佇列的評分計入複習額度
+    await expect(page.getByRole('progressbar', { name: '新字額度' })).toHaveAttribute('aria-valuenow', '10');
+    await expect(page.getByRole('progressbar', { name: '複習額度' })).toHaveAttribute('aria-valuenow', String(gradings - 10));
+
+    // 重新整理後進度還在
+    await page.reload();
+    await expect(page.getByRole('img', { name: /今日進度/ })).toBeVisible();
+    const afterReload = await page.getByRole('img', { name: /今日進度/ }).getAttribute('aria-label');
+    expect(afterReload).toBe(progressLabel);
+    await expect(page.getByRole('progressbar', { name: '新字額度' })).toHaveAttribute('aria-valuenow', '10');
+    await expect(page.getByRole('progressbar', { name: '複習額度' })).toHaveAttribute('aria-valuenow', String(gradings - 10));
+
+    expect(errors).toEqual([]);
+  });
+
+  test('單字庫可搜尋並開啟詳情', async ({ page }) => {
+    const errors = collectErrors(page);
+    await resetApp(page);
+    await goToTab(page, '單字庫');
+    await page.getByLabel('搜尋單字').fill('taberu');
+    await expect(page.getByText('共 1 筆符合')).toBeVisible();
+    const row = page.locator('main a[href^="#/library/"]').first();
+    await expect(row).toBeVisible();
+    await row.click();
+    await expect(page.getByRole('heading', { name: '學習狀態' })).toBeVisible();
+    await expect(page.getByText('第 3 課').first()).toBeVisible();
+    await expect(page.getByText('動詞').first()).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test('離線模式下可開啟並完成閃卡', async ({ page, context }) => {
+    const errors = collectErrors(page);
+    await resetApp(page);
+
+    // 先上線一次，讓 Service Worker 預快取完成
+    await goToTab(page, '學習');
+    await page.waitForTimeout(300);
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready;
+    });
+    await expect(page.getByText('本輪最多', { exact: false })).toBeVisible();
+
+    await context.setOffline(true);
+    await page.reload();
+    await expect(page.locator('header h1')).toBeVisible({ timeout: 20_000 });
+
+    const gradings = await completeStudyRound(page);
+    expect(gradings).toBeGreaterThan(0);
+    await expect(page.getByText('這一輪完成')).toBeVisible();
+    await context.setOffline(false);
+    expect(errors.filter((message) => !message.includes('ERR_INTERNET_DISCONNECTED'))).toEqual([]);
+  });
+
+  test('手機寬度：底部分頁與安全區', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await resetApp(page);
+    const nav = page.getByRole('navigation', { name: '主要分頁' });
+    await expect(nav).toBeVisible();
+    for (const label of ['首頁', '學習', '練習', '單字庫', '統計']) {
+      await expect(nav.getByRole('link', { name: label })).toBeVisible();
+    }
+    const box = await nav.boundingBox();
+    expect(box!.width).toBeLessThanOrEqual(390);
+  });
+});
