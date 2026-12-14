@@ -1,0 +1,114 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`資料集 > id 穩定快照（格式、每課順序、首尾） 1`] = `
+[
+  {
+    "count": 87,
+    "first": "L01-0001",
+    "last": "L01-0087",
+    "lesson": 1,
+  },
+  {
+    "count": 91,
+    "first": "L02-0001",
+    "last": "L02-0091",
+    "lesson": 2,
+  },
+  {
+    "count": 81,
+    "first": "L03-0001",
+    "last": "L03-0081",
+    "lesson": 3,
+  },
+  {
+    "count": 60,
+    "first": "L04-0001",
+    "last": "L04-0060",
+    "lesson": 4,
+  },
+  {
+    "count": 64,
+    "first": "L05-0001",
+    "last": "L05-0064",
+    "lesson": 5,
+  },
+  {
+    "count": 72,
+    "first": "L06-0001",
+    "last": "L06-0072",
+    "lesson": 6,
+  },
+  {
+    "count": 57,
+    "first": "L07-0001",
+    "last": "L07-0057",
+    "lesson": 7,
+  },
+  {
+    "count": 74,
+    "first": "L08-0001",
+    "last": "L08-0074",
+    "lesson": 8,
+  },
+  {
+    "count": 45,
+    "first": "L09-0001",
+    "last": "L09-0045",
+    "lesson": 9,
+  },
+  {
+    "count": 32,
+    "first": "L10-0001",
+    "last": "L10-0032",
+    "lesson": 10,
+  },
+  {
+    "count": 58,
+    "first": "L11-0001",
+    "last": "L11-0058",
+    "lesson": 11,
+  },
+  {
+    "count": 69,
+    "first": "L12-0001",
+    "last": "L12-0069",
+    "lesson": 12,
+  },
+  {
+    "count": 55,
+    "first": "L13-0001",
+    "last": "L13-0055",
+    "lesson": 13,
+  },
+  {
+    "count": 37,
+    "first": "L14-0001",
+    "last": "L14-0037",
+    "lesson": 14,
+  },
+  {
+    "count": 72,
+    "first": "L15-0001",
+    "last": "L15-0072",
+    "lesson": 15,
+  },
+  {
+    "count": 67,
+    "first": "L16-0001",
+    "last": "L16-0067",
+    "lesson": 16,
+  },
+  {
+    "count": 46,
+    "first": "L17-0001",
+    "last": "L17-0046",
+    "lesson": 17,
+  },
+  {
+    "count": 52,
+    "first": "L18-0001",
+    "last": "L18-0052",
+    "lesson": 18,
+  },
+]
+`;

@@ -1,0 +1,1794 @@
+[
+  {
+    "sourceIndex": 0,
+    "cat": "個（～つ）",
+    "counter": "つ",
+    "meaning": "個（一般物品）",
+    "num": "一",
+    "reading": "ひとつ"
+  },
+  {
+    "sourceIndex": 1,
+    "cat": "個（～つ）",
+    "counter": "つ",
+    "meaning": "個（一般物品）",
+    "num": "二",
+    "reading": "ふたつ"
+  },
+  {
+    "sourceIndex": 2,
+    "cat": "個（～つ）",
+    "counter": "つ",
+    "meaning": "個（一般物品）",
+    "num": "三",
+    "reading": "みっつ"
+  },
+  {
+    "sourceIndex": 3,
+    "cat": "個（～つ）",
+    "counter": "つ",
+    "meaning": "個（一般物品）",
+    "num": "四",
+    "reading": "よっつ"
+  },
+  {
+    "sourceIndex": 4,
+    "cat": "個（～つ）",
+    "counter": "つ",
+    "meaning": "個（一般物品）",
+    "num": "五",
+    "reading": "いつつ"
+  },
+  {
+    "sourceIndex": 5,
+    "cat": "個（～つ）",
+    "counter": "つ",
+    "meaning": "個（一般物品）",
+    "num": "六",
+    "reading": "むっつ"
+  },
+  {
+    "sourceIndex": 6,
+    "cat": "個（～つ）",
+    "counter": "つ",
+    "meaning": "個（一般物品）",
+    "num": "七",
+    "reading": "ななつ"
+  },
+  {
+    "sourceIndex": 7,
+    "cat": "個（～つ）",
+    "counter": "つ",
+    "meaning": "個（一般物品）",
+    "num": "八",
+    "reading": "やっつ"
+  },
+  {
+    "sourceIndex": 8,
+    "cat": "個（～つ）",
+    "counter": "つ",
+    "meaning": "個（一般物品）",
+    "num": "九",
+    "reading": "ここのつ"
+  },
+  {
+    "sourceIndex": 9,
+    "cat": "個（～つ）",
+    "counter": "",
+    "meaning": "個（一般物品）",
+    "num": "十",
+    "reading": "とお"
+  },
+  {
+    "sourceIndex": 10,
+    "cat": "個（～つ）",
+    "counter": "つ",
+    "meaning": "個（一般物品）",
+    "num": "何",
+    "reading": "いくつ"
+  },
+  {
+    "sourceIndex": 11,
+    "cat": "個（～個）",
+    "counter": "個",
+    "meaning": "個",
+    "num": "一",
+    "reading": "いっこ"
+  },
+  {
+    "sourceIndex": 12,
+    "cat": "個（～個）",
+    "counter": "個",
+    "meaning": "個",
+    "num": "二",
+    "reading": "にこ"
+  },
+  {
+    "sourceIndex": 13,
+    "cat": "個（～個）",
+    "counter": "個",
+    "meaning": "個",
+    "num": "三",
+    "reading": "さんこ"
+  },
+  {
+    "sourceIndex": 14,
+    "cat": "個（～個）",
+    "counter": "個",
+    "meaning": "個",
+    "num": "四",
+    "reading": "よんこ"
+  },
+  {
+    "sourceIndex": 15,
+    "cat": "個（～個）",
+    "counter": "個",
+    "meaning": "個",
+    "num": "五",
+    "reading": "ごこ"
+  },
+  {
+    "sourceIndex": 16,
+    "cat": "個（～個）",
+    "counter": "個",
+    "meaning": "個",
+    "num": "六",
+    "reading": "ろっこ"
+  },
+  {
+    "sourceIndex": 17,
+    "cat": "個（～個）",
+    "counter": "個",
+    "meaning": "個",
+    "num": "七",
+    "reading": "ななこ"
+  },
+  {
+    "sourceIndex": 18,
+    "cat": "個（～個）",
+    "counter": "個",
+    "meaning": "個",
+    "num": "八",
+    "reading": "はっこ"
+  },
+  {
+    "sourceIndex": 19,
+    "cat": "個（～個）",
+    "counter": "個",
+    "meaning": "個",
+    "num": "九",
+    "reading": "きゅうこ"
+  },
+  {
+    "sourceIndex": 20,
+    "cat": "個（～個）",
+    "counter": "個",
+    "meaning": "個",
+    "num": "十",
+    "reading": "じゅっこ"
+  },
+  {
+    "sourceIndex": 21,
+    "cat": "個（～個）",
+    "counter": "個",
+    "meaning": "個",
+    "num": "何",
+    "reading": "なんこ"
+  },
+  {
+    "sourceIndex": 22,
+    "cat": "人數（～人）",
+    "counter": "人",
+    "meaning": "人",
+    "num": "一",
+    "reading": "ひとり"
+  },
+  {
+    "sourceIndex": 23,
+    "cat": "人數（～人）",
+    "counter": "人",
+    "meaning": "人",
+    "num": "二",
+    "reading": "ふたり"
+  },
+  {
+    "sourceIndex": 24,
+    "cat": "人數（～人）",
+    "counter": "人",
+    "meaning": "人",
+    "num": "三",
+    "reading": "さんにん"
+  },
+  {
+    "sourceIndex": 25,
+    "cat": "人數（～人）",
+    "counter": "人",
+    "meaning": "人",
+    "num": "四",
+    "reading": "よにん"
+  },
+  {
+    "sourceIndex": 26,
+    "cat": "人數（～人）",
+    "counter": "人",
+    "meaning": "人",
+    "num": "五",
+    "reading": "ごにん"
+  },
+  {
+    "sourceIndex": 27,
+    "cat": "人數（～人）",
+    "counter": "人",
+    "meaning": "人",
+    "num": "六",
+    "reading": "ろくにん"
+  },
+  {
+    "sourceIndex": 28,
+    "cat": "人數（～人）",
+    "counter": "人",
+    "meaning": "人",
+    "num": "七",
+    "reading": "しちにん"
+  },
+  {
+    "sourceIndex": 29,
+    "cat": "人數（～人）",
+    "counter": "人",
+    "meaning": "人",
+    "num": "八",
+    "reading": "はちにん"
+  },
+  {
+    "sourceIndex": 30,
+    "cat": "人數（～人）",
+    "counter": "人",
+    "meaning": "人",
+    "num": "九",
+    "reading": "きゅうにん"
+  },
+  {
+    "sourceIndex": 31,
+    "cat": "人數（～人）",
+    "counter": "人",
+    "meaning": "人",
+    "num": "十",
+    "reading": "じゅうにん"
+  },
+  {
+    "sourceIndex": 32,
+    "cat": "人數（～人）",
+    "counter": "人",
+    "meaning": "人",
+    "num": "何",
+    "reading": "なんにん"
+  },
+  {
+    "sourceIndex": 33,
+    "cat": "人數（～名）",
+    "counter": "名",
+    "meaning": "人（較正式）",
+    "num": "一",
+    "reading": "いちめい"
+  },
+  {
+    "sourceIndex": 34,
+    "cat": "人數（～名）",
+    "counter": "名",
+    "meaning": "人（較正式）",
+    "num": "二",
+    "reading": "にめい"
+  },
+  {
+    "sourceIndex": 35,
+    "cat": "人數（～名）",
+    "counter": "名",
+    "meaning": "人（較正式）",
+    "num": "三",
+    "reading": "さんめい"
+  },
+  {
+    "sourceIndex": 36,
+    "cat": "人數（～名）",
+    "counter": "名",
+    "meaning": "人（較正式）",
+    "num": "四",
+    "reading": "よんめい"
+  },
+  {
+    "sourceIndex": 37,
+    "cat": "人數（～名）",
+    "counter": "名",
+    "meaning": "人（較正式）",
+    "num": "五",
+    "reading": "ごめい"
+  },
+  {
+    "sourceIndex": 38,
+    "cat": "人數（～名）",
+    "counter": "名",
+    "meaning": "人（較正式）",
+    "num": "六",
+    "reading": "ろくめい"
+  },
+  {
+    "sourceIndex": 39,
+    "cat": "人數（～名）",
+    "counter": "名",
+    "meaning": "人（較正式）",
+    "num": "七",
+    "reading": "ななめい"
+  },
+  {
+    "sourceIndex": 40,
+    "cat": "人數（～名）",
+    "counter": "名",
+    "meaning": "人（較正式）",
+    "num": "八",
+    "reading": "はちめい"
+  },
+  {
+    "sourceIndex": 41,
+    "cat": "人數（～名）",
+    "counter": "名",
+    "meaning": "人（較正式）",
+    "num": "九",
+    "reading": "きゅうめい"
+  },
+  {
+    "sourceIndex": 42,
+    "cat": "人數（～名）",
+    "counter": "名",
+    "meaning": "人（較正式）",
+    "num": "十",
+    "reading": "じゅうめい"
+  },
+  {
+    "sourceIndex": 43,
+    "cat": "人數（～名）",
+    "counter": "名",
+    "meaning": "人（較正式）",
+    "num": "何",
+    "reading": "なんめい"
+  },
+  {
+    "sourceIndex": 44,
+    "cat": "時間・小時",
+    "counter": "時",
+    "meaning": "小時",
+    "num": "一",
+    "reading": "いちじ"
+  },
+  {
+    "sourceIndex": 45,
+    "cat": "時間・小時",
+    "counter": "時",
+    "meaning": "小時",
+    "num": "二",
+    "reading": "にじ"
+  },
+  {
+    "sourceIndex": 46,
+    "cat": "時間・小時",
+    "counter": "時",
+    "meaning": "小時",
+    "num": "三",
+    "reading": "さんじ"
+  },
+  {
+    "sourceIndex": 47,
+    "cat": "時間・小時",
+    "counter": "時",
+    "meaning": "小時",
+    "num": "四",
+    "reading": "よじ"
+  },
+  {
+    "sourceIndex": 48,
+    "cat": "時間・小時",
+    "counter": "時",
+    "meaning": "小時",
+    "num": "五",
+    "reading": "ごじ"
+  },
+  {
+    "sourceIndex": 49,
+    "cat": "時間・小時",
+    "counter": "時",
+    "meaning": "小時",
+    "num": "六",
+    "reading": "ろくじ"
+  },
+  {
+    "sourceIndex": 50,
+    "cat": "時間・小時",
+    "counter": "時",
+    "meaning": "小時",
+    "num": "七",
+    "reading": "しちじ"
+  },
+  {
+    "sourceIndex": 51,
+    "cat": "時間・小時",
+    "counter": "時",
+    "meaning": "小時",
+    "num": "八",
+    "reading": "はちじ"
+  },
+  {
+    "sourceIndex": 52,
+    "cat": "時間・小時",
+    "counter": "時",
+    "meaning": "小時",
+    "num": "九",
+    "reading": "くじ"
+  },
+  {
+    "sourceIndex": 53,
+    "cat": "時間・小時",
+    "counter": "時",
+    "meaning": "小時",
+    "num": "十",
+    "reading": "じゅうじ"
+  },
+  {
+    "sourceIndex": 54,
+    "cat": "時間・小時",
+    "counter": "時",
+    "meaning": "小時",
+    "num": "何",
+    "reading": "なんじ"
+  },
+  {
+    "sourceIndex": 55,
+    "cat": "時間・分鐘",
+    "counter": "分",
+    "meaning": "分鐘",
+    "num": "一",
+    "reading": "いっぷん"
+  },
+  {
+    "sourceIndex": 56,
+    "cat": "時間・分鐘",
+    "counter": "分",
+    "meaning": "分鐘",
+    "num": "二",
+    "reading": "にふん"
+  },
+  {
+    "sourceIndex": 57,
+    "cat": "時間・分鐘",
+    "counter": "分",
+    "meaning": "分鐘",
+    "num": "三",
+    "reading": "さんぷん"
+  },
+  {
+    "sourceIndex": 58,
+    "cat": "時間・分鐘",
+    "counter": "分",
+    "meaning": "分鐘",
+    "num": "四",
+    "reading": "よんぷん"
+  },
+  {
+    "sourceIndex": 59,
+    "cat": "時間・分鐘",
+    "counter": "分",
+    "meaning": "分鐘",
+    "num": "五",
+    "reading": "ごふん"
+  },
+  {
+    "sourceIndex": 60,
+    "cat": "時間・分鐘",
+    "counter": "分",
+    "meaning": "分鐘",
+    "num": "六",
+    "reading": "ろっぷん"
+  },
+  {
+    "sourceIndex": 61,
+    "cat": "時間・分鐘",
+    "counter": "分",
+    "meaning": "分鐘",
+    "num": "七",
+    "reading": "ななふん"
+  },
+  {
+    "sourceIndex": 62,
+    "cat": "時間・分鐘",
+    "counter": "分",
+    "meaning": "分鐘",
+    "num": "八",
+    "reading": "はっぷん"
+  },
+  {
+    "sourceIndex": 63,
+    "cat": "時間・分鐘",
+    "counter": "分",
+    "meaning": "分鐘",
+    "num": "九",
+    "reading": "きゅうふん"
+  },
+  {
+    "sourceIndex": 64,
+    "cat": "時間・分鐘",
+    "counter": "分",
+    "meaning": "分鐘",
+    "num": "十",
+    "reading": "じゅっぷん"
+  },
+  {
+    "sourceIndex": 65,
+    "cat": "時間・分鐘",
+    "counter": "分",
+    "meaning": "分鐘",
+    "num": "何",
+    "reading": "なんぷん"
+  },
+  {
+    "sourceIndex": 66,
+    "cat": "時間・日",
+    "counter": "",
+    "meaning": "日／日期",
+    "num": "一日",
+    "reading": "いちにち"
+  },
+  {
+    "sourceIndex": 67,
+    "cat": "時間・日",
+    "counter": "",
+    "meaning": "日／日期",
+    "num": "二日",
+    "reading": "ふつか"
+  },
+  {
+    "sourceIndex": 68,
+    "cat": "時間・日",
+    "counter": "",
+    "meaning": "日／日期",
+    "num": "三日",
+    "reading": "みっか"
+  },
+  {
+    "sourceIndex": 69,
+    "cat": "時間・日",
+    "counter": "",
+    "meaning": "日／日期",
+    "num": "四日",
+    "reading": "よっか"
+  },
+  {
+    "sourceIndex": 70,
+    "cat": "時間・日",
+    "counter": "",
+    "meaning": "日／日期",
+    "num": "五日",
+    "reading": "いつか"
+  },
+  {
+    "sourceIndex": 71,
+    "cat": "時間・日",
+    "counter": "",
+    "meaning": "日／日期",
+    "num": "六日",
+    "reading": "むいか"
+  },
+  {
+    "sourceIndex": 72,
+    "cat": "時間・日",
+    "counter": "",
+    "meaning": "日／日期",
+    "num": "七日",
+    "reading": "なのか"
+  },
+  {
+    "sourceIndex": 73,
+    "cat": "時間・日",
+    "counter": "",
+    "meaning": "日／日期",
+    "num": "八日",
+    "reading": "ようか"
+  },
+  {
+    "sourceIndex": 74,
+    "cat": "時間・日",
+    "counter": "",
+    "meaning": "日／日期",
+    "num": "九日",
+    "reading": "ここのか"
+  },
+  {
+    "sourceIndex": 75,
+    "cat": "時間・日",
+    "counter": "",
+    "meaning": "日／日期",
+    "num": "十日",
+    "reading": "とおか"
+  },
+  {
+    "sourceIndex": 76,
+    "cat": "時間・日",
+    "counter": "",
+    "meaning": "日／日期",
+    "num": "二十日",
+    "reading": "はつか"
+  },
+  {
+    "sourceIndex": 77,
+    "cat": "時間・日",
+    "counter": "",
+    "meaning": "日／日期",
+    "num": "何日",
+    "reading": "なんにち"
+  },
+  {
+    "sourceIndex": 78,
+    "cat": "時間・月",
+    "counter": "ヶ月",
+    "meaning": "個月",
+    "num": "一",
+    "reading": "いっかげつ"
+  },
+  {
+    "sourceIndex": 79,
+    "cat": "時間・月",
+    "counter": "ヶ月",
+    "meaning": "個月",
+    "num": "二",
+    "reading": "にかげつ"
+  },
+  {
+    "sourceIndex": 80,
+    "cat": "時間・月",
+    "counter": "ヶ月",
+    "meaning": "個月",
+    "num": "三",
+    "reading": "さんかげつ"
+  },
+  {
+    "sourceIndex": 81,
+    "cat": "時間・月",
+    "counter": "ヶ月",
+    "meaning": "個月",
+    "num": "四",
+    "reading": "よんかげつ"
+  },
+  {
+    "sourceIndex": 82,
+    "cat": "時間・月",
+    "counter": "ヶ月",
+    "meaning": "個月",
+    "num": "五",
+    "reading": "ごかげつ"
+  },
+  {
+    "sourceIndex": 83,
+    "cat": "時間・月",
+    "counter": "ヶ月",
+    "meaning": "個月",
+    "num": "六",
+    "reading": "ろっかげつ"
+  },
+  {
+    "sourceIndex": 84,
+    "cat": "時間・月",
+    "counter": "ヶ月",
+    "meaning": "個月",
+    "num": "七",
+    "reading": "ななかげつ"
+  },
+  {
+    "sourceIndex": 85,
+    "cat": "時間・月",
+    "counter": "ヶ月",
+    "meaning": "個月",
+    "num": "八",
+    "reading": "はちかげつ"
+  },
+  {
+    "sourceIndex": 86,
+    "cat": "時間・月",
+    "counter": "ヶ月",
+    "meaning": "個月",
+    "num": "九",
+    "reading": "きゅうかげつ"
+  },
+  {
+    "sourceIndex": 87,
+    "cat": "時間・月",
+    "counter": "ヶ月",
+    "meaning": "個月",
+    "num": "十",
+    "reading": "じゅっかげつ"
+  },
+  {
+    "sourceIndex": 88,
+    "cat": "時間・月",
+    "counter": "ヶ月",
+    "meaning": "個月",
+    "num": "何",
+    "reading": "なんかげつ"
+  },
+  {
+    "sourceIndex": 89,
+    "cat": "時間・年",
+    "counter": "年",
+    "meaning": "年",
+    "num": "一",
+    "reading": "いちねん"
+  },
+  {
+    "sourceIndex": 90,
+    "cat": "時間・年",
+    "counter": "年",
+    "meaning": "年",
+    "num": "二",
+    "reading": "にねん"
+  },
+  {
+    "sourceIndex": 91,
+    "cat": "時間・年",
+    "counter": "年",
+    "meaning": "年",
+    "num": "三",
+    "reading": "さんねん"
+  },
+  {
+    "sourceIndex": 92,
+    "cat": "時間・年",
+    "counter": "年",
+    "meaning": "年",
+    "num": "四",
+    "reading": "よねん"
+  },
+  {
+    "sourceIndex": 93,
+    "cat": "時間・年",
+    "counter": "年",
+    "meaning": "年",
+    "num": "五",
+    "reading": "ごねん"
+  },
+  {
+    "sourceIndex": 94,
+    "cat": "時間・年",
+    "counter": "年",
+    "meaning": "年",
+    "num": "六",
+    "reading": "ろくねん"
+  },
+  {
+    "sourceIndex": 95,
+    "cat": "時間・年",
+    "counter": "年",
+    "meaning": "年",
+    "num": "七",
+    "reading": "しちねん"
+  },
+  {
+    "sourceIndex": 96,
+    "cat": "時間・年",
+    "counter": "年",
+    "meaning": "年",
+    "num": "八",
+    "reading": "はちねん"
+  },
+  {
+    "sourceIndex": 97,
+    "cat": "時間・年",
+    "counter": "年",
+    "meaning": "年",
+    "num": "九",
+    "reading": "きゅうねん"
+  },
+  {
+    "sourceIndex": 98,
+    "cat": "時間・年",
+    "counter": "年",
+    "meaning": "年",
+    "num": "十",
+    "reading": "じゅうねん"
+  },
+  {
+    "sourceIndex": 99,
+    "cat": "時間・年",
+    "counter": "年",
+    "meaning": "年",
+    "num": "何",
+    "reading": "なんねん"
+  },
+  {
+    "sourceIndex": 100,
+    "cat": "歲",
+    "counter": "歳",
+    "meaning": "歲",
+    "num": "一",
+    "reading": "いっさい"
+  },
+  {
+    "sourceIndex": 101,
+    "cat": "歲",
+    "counter": "歳",
+    "meaning": "歲",
+    "num": "二",
+    "reading": "にさい"
+  },
+  {
+    "sourceIndex": 102,
+    "cat": "歲",
+    "counter": "歳",
+    "meaning": "歲",
+    "num": "三",
+    "reading": "さんさい"
+  },
+  {
+    "sourceIndex": 103,
+    "cat": "歲",
+    "counter": "歳",
+    "meaning": "歲",
+    "num": "四",
+    "reading": "よんさい"
+  },
+  {
+    "sourceIndex": 104,
+    "cat": "歲",
+    "counter": "歳",
+    "meaning": "歲",
+    "num": "五",
+    "reading": "ごさい"
+  },
+  {
+    "sourceIndex": 105,
+    "cat": "歲",
+    "counter": "歳",
+    "meaning": "歲",
+    "num": "六",
+    "reading": "ろくさい"
+  },
+  {
+    "sourceIndex": 106,
+    "cat": "歲",
+    "counter": "歳",
+    "meaning": "歲",
+    "num": "七",
+    "reading": "ななさい"
+  },
+  {
+    "sourceIndex": 107,
+    "cat": "歲",
+    "counter": "歳",
+    "meaning": "歲",
+    "num": "八",
+    "reading": "はっさい"
+  },
+  {
+    "sourceIndex": 108,
+    "cat": "歲",
+    "counter": "歳",
+    "meaning": "歲",
+    "num": "九",
+    "reading": "きゅうさい"
+  },
+  {
+    "sourceIndex": 109,
+    "cat": "歲",
+    "counter": "歳",
+    "meaning": "歲",
+    "num": "十",
+    "reading": "じゅっさい"
+  },
+  {
+    "sourceIndex": 110,
+    "cat": "歲",
+    "counter": "歳",
+    "meaning": "歲",
+    "num": "何",
+    "reading": "なんさい"
+  },
+  {
+    "sourceIndex": 111,
+    "cat": "張、條",
+    "counter": "枚",
+    "meaning": "張、條",
+    "num": "一",
+    "reading": "いちまい"
+  },
+  {
+    "sourceIndex": 112,
+    "cat": "張、條",
+    "counter": "枚",
+    "meaning": "張、條",
+    "num": "二",
+    "reading": "にまい"
+  },
+  {
+    "sourceIndex": 113,
+    "cat": "張、條",
+    "counter": "枚",
+    "meaning": "張、條",
+    "num": "三",
+    "reading": "さんまい"
+  },
+  {
+    "sourceIndex": 114,
+    "cat": "張、條",
+    "counter": "枚",
+    "meaning": "張、條",
+    "num": "四",
+    "reading": "よんまい"
+  },
+  {
+    "sourceIndex": 115,
+    "cat": "張、條",
+    "counter": "枚",
+    "meaning": "張、條",
+    "num": "五",
+    "reading": "ごまい"
+  },
+  {
+    "sourceIndex": 116,
+    "cat": "張、條",
+    "counter": "枚",
+    "meaning": "張、條",
+    "num": "六",
+    "reading": "ろくまい"
+  },
+  {
+    "sourceIndex": 117,
+    "cat": "張、條",
+    "counter": "枚",
+    "meaning": "張、條",
+    "num": "七",
+    "reading": "ななまい"
+  },
+  {
+    "sourceIndex": 118,
+    "cat": "張、條",
+    "counter": "枚",
+    "meaning": "張、條",
+    "num": "八",
+    "reading": "はちまい"
+  },
+  {
+    "sourceIndex": 119,
+    "cat": "張、條",
+    "counter": "枚",
+    "meaning": "張、條",
+    "num": "九",
+    "reading": "きゅうまい"
+  },
+  {
+    "sourceIndex": 120,
+    "cat": "張、條",
+    "counter": "枚",
+    "meaning": "張、條",
+    "num": "十",
+    "reading": "じゅうまい"
+  },
+  {
+    "sourceIndex": 121,
+    "cat": "張、條",
+    "counter": "枚",
+    "meaning": "張、條",
+    "num": "何",
+    "reading": "なんまい"
+  },
+  {
+    "sourceIndex": 122,
+    "cat": "本",
+    "counter": "冊",
+    "meaning": "本（書籍）",
+    "num": "一",
+    "reading": "いっさつ"
+  },
+  {
+    "sourceIndex": 123,
+    "cat": "本",
+    "counter": "冊",
+    "meaning": "本（書籍）",
+    "num": "二",
+    "reading": "にさつ"
+  },
+  {
+    "sourceIndex": 124,
+    "cat": "本",
+    "counter": "冊",
+    "meaning": "本（書籍）",
+    "num": "三",
+    "reading": "さんさつ"
+  },
+  {
+    "sourceIndex": 125,
+    "cat": "本",
+    "counter": "冊",
+    "meaning": "本（書籍）",
+    "num": "四",
+    "reading": "よんさつ"
+  },
+  {
+    "sourceIndex": 126,
+    "cat": "本",
+    "counter": "冊",
+    "meaning": "本（書籍）",
+    "num": "五",
+    "reading": "ごさつ"
+  },
+  {
+    "sourceIndex": 127,
+    "cat": "本",
+    "counter": "冊",
+    "meaning": "本（書籍）",
+    "num": "六",
+    "reading": "ろくさつ"
+  },
+  {
+    "sourceIndex": 128,
+    "cat": "本",
+    "counter": "冊",
+    "meaning": "本（書籍）",
+    "num": "七",
+    "reading": "ななさつ"
+  },
+  {
+    "sourceIndex": 129,
+    "cat": "本",
+    "counter": "冊",
+    "meaning": "本（書籍）",
+    "num": "八",
+    "reading": "はっさつ"
+  },
+  {
+    "sourceIndex": 130,
+    "cat": "本",
+    "counter": "冊",
+    "meaning": "本（書籍）",
+    "num": "九",
+    "reading": "きゅうさつ"
+  },
+  {
+    "sourceIndex": 131,
+    "cat": "本",
+    "counter": "冊",
+    "meaning": "本（書籍）",
+    "num": "十",
+    "reading": "じゅっさつ"
+  },
+  {
+    "sourceIndex": 132,
+    "cat": "本",
+    "counter": "冊",
+    "meaning": "本（書籍）",
+    "num": "何",
+    "reading": "なんさつ"
+  },
+  {
+    "sourceIndex": 133,
+    "cat": "枝、瓶",
+    "counter": "本",
+    "meaning": "枝、瓶",
+    "num": "一",
+    "reading": "いっぽん"
+  },
+  {
+    "sourceIndex": 134,
+    "cat": "枝、瓶",
+    "counter": "本",
+    "meaning": "枝、瓶",
+    "num": "二",
+    "reading": "にほん"
+  },
+  {
+    "sourceIndex": 135,
+    "cat": "枝、瓶",
+    "counter": "本",
+    "meaning": "枝、瓶",
+    "num": "三",
+    "reading": "さんぼん"
+  },
+  {
+    "sourceIndex": 136,
+    "cat": "枝、瓶",
+    "counter": "本",
+    "meaning": "枝、瓶",
+    "num": "四",
+    "reading": "よんほん"
+  },
+  {
+    "sourceIndex": 137,
+    "cat": "枝、瓶",
+    "counter": "本",
+    "meaning": "枝、瓶",
+    "num": "五",
+    "reading": "ごほん"
+  },
+  {
+    "sourceIndex": 138,
+    "cat": "枝、瓶",
+    "counter": "本",
+    "meaning": "枝、瓶",
+    "num": "六",
+    "reading": "ろっぽん"
+  },
+  {
+    "sourceIndex": 139,
+    "cat": "枝、瓶",
+    "counter": "本",
+    "meaning": "枝、瓶",
+    "num": "七",
+    "reading": "ななほん"
+  },
+  {
+    "sourceIndex": 140,
+    "cat": "枝、瓶",
+    "counter": "本",
+    "meaning": "枝、瓶",
+    "num": "八",
+    "reading": "はっぽん"
+  },
+  {
+    "sourceIndex": 141,
+    "cat": "枝、瓶",
+    "counter": "本",
+    "meaning": "枝、瓶",
+    "num": "九",
+    "reading": "きゅうほん"
+  },
+  {
+    "sourceIndex": 142,
+    "cat": "枝、瓶",
+    "counter": "本",
+    "meaning": "枝、瓶",
+    "num": "十",
+    "reading": "じゅっぽん"
+  },
+  {
+    "sourceIndex": 143,
+    "cat": "枝、瓶",
+    "counter": "本",
+    "meaning": "枝、瓶",
+    "num": "何",
+    "reading": "なんぼん"
+  },
+  {
+    "sourceIndex": 144,
+    "cat": "杯",
+    "counter": "杯",
+    "meaning": "杯",
+    "num": "一",
+    "reading": "いっぱい"
+  },
+  {
+    "sourceIndex": 145,
+    "cat": "杯",
+    "counter": "杯",
+    "meaning": "杯",
+    "num": "二",
+    "reading": "にはい"
+  },
+  {
+    "sourceIndex": 146,
+    "cat": "杯",
+    "counter": "杯",
+    "meaning": "杯",
+    "num": "三",
+    "reading": "さんばい"
+  },
+  {
+    "sourceIndex": 147,
+    "cat": "杯",
+    "counter": "杯",
+    "meaning": "杯",
+    "num": "四",
+    "reading": "よんはい"
+  },
+  {
+    "sourceIndex": 148,
+    "cat": "杯",
+    "counter": "杯",
+    "meaning": "杯",
+    "num": "五",
+    "reading": "ごはい"
+  },
+  {
+    "sourceIndex": 149,
+    "cat": "杯",
+    "counter": "杯",
+    "meaning": "杯",
+    "num": "六",
+    "reading": "ろっぱい"
+  },
+  {
+    "sourceIndex": 150,
+    "cat": "杯",
+    "counter": "杯",
+    "meaning": "杯",
+    "num": "七",
+    "reading": "ななはい"
+  },
+  {
+    "sourceIndex": 151,
+    "cat": "杯",
+    "counter": "杯",
+    "meaning": "杯",
+    "num": "八",
+    "reading": "はっぱい"
+  },
+  {
+    "sourceIndex": 152,
+    "cat": "杯",
+    "counter": "杯",
+    "meaning": "杯",
+    "num": "九",
+    "reading": "きゅうはい"
+  },
+  {
+    "sourceIndex": 153,
+    "cat": "杯",
+    "counter": "杯",
+    "meaning": "杯",
+    "num": "十",
+    "reading": "じゅっぱい"
+  },
+  {
+    "sourceIndex": 154,
+    "cat": "杯",
+    "counter": "杯",
+    "meaning": "杯",
+    "num": "何",
+    "reading": "なんばい"
+  },
+  {
+    "sourceIndex": 155,
+    "cat": "樓、層",
+    "counter": "階",
+    "meaning": "樓、層",
+    "num": "一",
+    "reading": "いっかい"
+  },
+  {
+    "sourceIndex": 156,
+    "cat": "樓、層",
+    "counter": "階",
+    "meaning": "樓、層",
+    "num": "二",
+    "reading": "にかい"
+  },
+  {
+    "sourceIndex": 157,
+    "cat": "樓、層",
+    "counter": "階",
+    "meaning": "樓、層",
+    "num": "三",
+    "reading": "さんがい"
+  },
+  {
+    "sourceIndex": 158,
+    "cat": "樓、層",
+    "counter": "階",
+    "meaning": "樓、層",
+    "num": "四",
+    "reading": "よんかい"
+  },
+  {
+    "sourceIndex": 159,
+    "cat": "樓、層",
+    "counter": "階",
+    "meaning": "樓、層",
+    "num": "五",
+    "reading": "ごかい"
+  },
+  {
+    "sourceIndex": 160,
+    "cat": "樓、層",
+    "counter": "階",
+    "meaning": "樓、層",
+    "num": "六",
+    "reading": "ろっかい"
+  },
+  {
+    "sourceIndex": 161,
+    "cat": "樓、層",
+    "counter": "階",
+    "meaning": "樓、層",
+    "num": "七",
+    "reading": "ななかい"
+  },
+  {
+    "sourceIndex": 162,
+    "cat": "樓、層",
+    "counter": "階",
+    "meaning": "樓、層",
+    "num": "八",
+    "reading": "はっかい"
+  },
+  {
+    "sourceIndex": 163,
+    "cat": "樓、層",
+    "counter": "階",
+    "meaning": "樓、層",
+    "num": "九",
+    "reading": "きゅうかい"
+  },
+  {
+    "sourceIndex": 164,
+    "cat": "樓、層",
+    "counter": "階",
+    "meaning": "樓、層",
+    "num": "十",
+    "reading": "じゅっかい"
+  },
+  {
+    "sourceIndex": 165,
+    "cat": "樓、層",
+    "counter": "階",
+    "meaning": "樓、層",
+    "num": "何",
+    "reading": "なんがい"
+  },
+  {
+    "sourceIndex": 166,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "一",
+    "reading": "いち"
+  },
+  {
+    "sourceIndex": 167,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "二",
+    "reading": "に"
+  },
+  {
+    "sourceIndex": 168,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "三",
+    "reading": "さん"
+  },
+  {
+    "sourceIndex": 169,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "四",
+    "reading": "よん"
+  },
+  {
+    "sourceIndex": 170,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "四",
+    "reading": "し"
+  },
+  {
+    "sourceIndex": 171,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "五",
+    "reading": "ご"
+  },
+  {
+    "sourceIndex": 172,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "六",
+    "reading": "ろく"
+  },
+  {
+    "sourceIndex": 173,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "七",
+    "reading": "なな"
+  },
+  {
+    "sourceIndex": 174,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "七",
+    "reading": "しち"
+  },
+  {
+    "sourceIndex": 175,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "八",
+    "reading": "はち"
+  },
+  {
+    "sourceIndex": 176,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "九",
+    "reading": "きゅう"
+  },
+  {
+    "sourceIndex": 177,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "九",
+    "reading": "く"
+  },
+  {
+    "sourceIndex": 178,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "十",
+    "reading": "じゅう"
+  },
+  {
+    "sourceIndex": 179,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "十一",
+    "reading": "じゅういち"
+  },
+  {
+    "sourceIndex": 180,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "十二",
+    "reading": "じゅうに"
+  },
+  {
+    "sourceIndex": 181,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "十三",
+    "reading": "じゅうさん"
+  },
+  {
+    "sourceIndex": 182,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "十四",
+    "reading": "じゅうよん"
+  },
+  {
+    "sourceIndex": 183,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "十五",
+    "reading": "じゅうご"
+  },
+  {
+    "sourceIndex": 184,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "十六",
+    "reading": "じゅうろく"
+  },
+  {
+    "sourceIndex": 185,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "十七",
+    "reading": "じゅうしち"
+  },
+  {
+    "sourceIndex": 186,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "十七",
+    "reading": "じゅうなな"
+  },
+  {
+    "sourceIndex": 187,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "十八",
+    "reading": "じゅうはち"
+  },
+  {
+    "sourceIndex": 188,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "十九",
+    "reading": "じゅうきゅう"
+  },
+  {
+    "sourceIndex": 189,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "二十",
+    "reading": "にじゅう"
+  },
+  {
+    "sourceIndex": 190,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "三十",
+    "reading": "さんじゅう"
+  },
+  {
+    "sourceIndex": 191,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "四十",
+    "reading": "よんじゅう"
+  },
+  {
+    "sourceIndex": 192,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "五十",
+    "reading": "ごじゅう"
+  },
+  {
+    "sourceIndex": 193,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "六十",
+    "reading": "ろくじゅう"
+  },
+  {
+    "sourceIndex": 194,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "七十",
+    "reading": "ななじゅう"
+  },
+  {
+    "sourceIndex": 195,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "八十",
+    "reading": "はちじゅう"
+  },
+  {
+    "sourceIndex": 196,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "九十",
+    "reading": "きゅうじゅう"
+  },
+  {
+    "sourceIndex": 197,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "百",
+    "reading": "ひゃく"
+  },
+  {
+    "sourceIndex": 198,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "二百",
+    "reading": "にひゃく"
+  },
+  {
+    "sourceIndex": 199,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "三百",
+    "reading": "さんびゃく"
+  },
+  {
+    "sourceIndex": 200,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "四百",
+    "reading": "よんひゃく"
+  },
+  {
+    "sourceIndex": 201,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "五百",
+    "reading": "ごひゃく"
+  },
+  {
+    "sourceIndex": 202,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "六百",
+    "reading": "ろっぴゃく"
+  },
+  {
+    "sourceIndex": 203,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "七百",
+    "reading": "ななひゃく"
+  },
+  {
+    "sourceIndex": 204,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "八百",
+    "reading": "はっぴゃく"
+  },
+  {
+    "sourceIndex": 205,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "九百",
+    "reading": "きゅうひゃく"
+  },
+  {
+    "sourceIndex": 206,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "千",
+    "reading": "せん"
+  },
+  {
+    "sourceIndex": 207,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "二千",
+    "reading": "にせん"
+  },
+  {
+    "sourceIndex": 208,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "三千",
+    "reading": "さんぜん"
+  },
+  {
+    "sourceIndex": 209,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "四千",
+    "reading": "よんせん"
+  },
+  {
+    "sourceIndex": 210,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "五千",
+    "reading": "ごせん"
+  },
+  {
+    "sourceIndex": 211,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "六千",
+    "reading": "ろくせん"
+  },
+  {
+    "sourceIndex": 212,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "七千",
+    "reading": "ななせん"
+  },
+  {
+    "sourceIndex": 213,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "八千",
+    "reading": "はっせん"
+  },
+  {
+    "sourceIndex": 214,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "九千",
+    "reading": "きゅうせん"
+  },
+  {
+    "sourceIndex": 215,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "一万",
+    "reading": "いちまん"
+  },
+  {
+    "sourceIndex": 216,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "二万",
+    "reading": "にまん"
+  },
+  {
+    "sourceIndex": 217,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "三万",
+    "reading": "さんまん"
+  },
+  {
+    "sourceIndex": 218,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "四万",
+    "reading": "よんまん"
+  },
+  {
+    "sourceIndex": 219,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "五万",
+    "reading": "ごまん"
+  },
+  {
+    "sourceIndex": 220,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "六万",
+    "reading": "ろくまん"
+  },
+  {
+    "sourceIndex": 221,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "七万",
+    "reading": "ななまん"
+  },
+  {
+    "sourceIndex": 222,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "八万",
+    "reading": "はちまん"
+  },
+  {
+    "sourceIndex": 223,
+    "cat": "數字（到萬）",
+    "counter": "",
+    "meaning": "數字",
+    "num": "九万",
+    "reading": "きゅうまん"
+  }
+]

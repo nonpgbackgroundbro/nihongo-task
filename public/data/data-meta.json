@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": "ab5b13a0b492",
+  "source": "source/日文單字複習_Colab專案.ipynb",
+  "counts": {
+    "words": 1119,
+    "counters": 224,
+    "lessons": 18,
+    "counterCategories": 16
+  },
+  "stats": {
+    "posBeforeSplit": {
+      "名詞": 749,
+      "連語": 10,
+      "副詞": 22,
+      "接尾詞": 12,
+      "代名詞": 18,
+      "感動詞": 12,
+      "動詞": 176,
+      "接頭詞": 4,
+      "連體詞": 4,
+      "名詞／副詞": 6,
+      "イ形容詞": 67,
+      "ナ形容詞": 27,
+      "名詞／副詞／ナ形容詞": 1,
+      "助詞": 3,
+      "接續詞": 3,
+      "慣用語": 2,
+      "助動詞": 1,
+      "名詞／ナ形容詞": 2
+    },
+    "noExample": 402,
+    "kanaOnly": 234,
+    "homographGroups": 16,
+    "synonymGroups": 23
+  }
+}
