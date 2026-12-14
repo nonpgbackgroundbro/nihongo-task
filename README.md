@@ -11,13 +11,27 @@
 ```bash
 npm install
 npm run data:build   # 從 source/ Notebook 抽取並驗證資料
-npm run dev          # http://localhost:4173
+npm run dev          # http://localhost:4188
 ```
 
 - 建置：`npm run build`
-- 預覽 production：`npm run preview`
+- 預覽 production：`npm run preview`（http://localhost:4188）
 - 單元測試：`npm test`
-- 端對端測試：`npx playwright install chromium` 後 `npm run test:e2e`
+- 端對端測試：`npx playwright install chromium` 後 `npm run test:e2e`（會自動建置並啟動 preview，涵蓋手機 390×844 與桌機 1280×800）
+- 截圖：`npm run build && npm run preview` 後
+  `SEED_DEMO=1 SCREENSHOT_STEPS='[{"name":"01-home","hash":"/","wait":1500}]' node tools/screenshots.mjs`
+- 產圖示：`npm run icons`
+
+## 驗收
+
+1. `npm install`
+2. `npm run data:build`（應顯示 0 error / 0 warning）
+3. `npm run build`（成功；首屏 JS 約 159 KB gzip）
+4. `npm test`（88 項）
+5. `npm run test:e2e`（82 項）
+6. `npm run preview` 後以瀏覽器開啟，依序試：首次引導 → 開始今日複習 → 評分 → 重整 → 練習 → 錯題本 → 單字庫 → 量詞 → 統計 → 設定匯出
+
+品質實測數字與螢幕截圖清單見 `docs/QUALITY.md` 與 `docs/screenshots/`；規格單一事實來源為 `docs/SPEC.md`，決策與假設為 `docs/DECISIONS.md`。
 
 ## 資料更新流程
 
