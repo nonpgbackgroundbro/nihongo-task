@@ -73,3 +73,6 @@ export type WordDirection = 'jp2zh' | 'zh2jp' | 'listen';
 export type CounterDirection = 'read';
 export type Direction = WordDirection | CounterDirection;
 export type GradeValue = 1 | 2 | 3 | 4;
+
+/** 錯題本的錯誤類型。 */
+export type ErrorType = 'meaning' | 'reading' | 'listening' | 'counter';
