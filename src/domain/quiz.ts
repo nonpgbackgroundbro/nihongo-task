@@ -152,7 +152,7 @@ export function generateQuiz(dataset: Dataset, request: QuizRequest): Question[]
         answerIndex,
         inputAnswers: null,
         answer: word.zh,
-        note: `正解：${word.zh}`,
+        note: null,
       };
     }
 
