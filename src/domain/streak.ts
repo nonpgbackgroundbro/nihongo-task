@@ -14,9 +14,12 @@ export interface StreakResult {
   earnedProtections: number;
   /** 已自動使用補救的日期。 */
   protectedDays: string[];
-  /** 目前連續是否已被中斷（最近一次缺席沒補救）。 */
+  /**
+   * 目前這條連續紀錄是否是在某次「沒有補救的缺席」之後重新開始的。
+   * 例如：7 天連續 → 缺席一天 → 今天又開始，則 broken 為 true。
+   */
   broken: boolean;
-  /** 最近一次中斷的日期。 */
+  /** 最近一次沒有補救的缺席日期。 */
   lastBreakDay: string | null;
   /** 目前連續鏈包含的所有日期（有效日與被補救日）。 */
   currentChain: string[];
@@ -45,7 +48,6 @@ export function computeStreak(activeDays: Iterable<string>, today: string): Stre
   const firstDay = sorted[0]!;
   if (firstDay > today) return empty;
   // 若最後一個有效日晚於今天（資料異常），仍以今天為界
-  const lastActive = [...sorted].reverse().find((day) => day <= today) ?? firstDay;
 
   const protectedDays: string[] = [];
   let protections = 0;
@@ -65,7 +67,6 @@ export function computeStreak(activeDays: Iterable<string>, today: string): Stre
         earnedProtections += 1;
         protections = Math.min(MAX_PROTECTIONS, protections + 1);
       }
-      broken = false;
     } else if (cursor === today) {
       // 今天還沒結束，不算缺席
     } else if (protections > 0) {
@@ -96,7 +97,7 @@ export function computeStreak(activeDays: Iterable<string>, today: string): Stre
     protections,
     earnedProtections,
     protectedDays,
-    broken: current === 0 ? broken : chain.includes(lastActive) ? false : broken,
+    broken,
     lastBreakDay,
     currentChain: chain.reverse(),
   };

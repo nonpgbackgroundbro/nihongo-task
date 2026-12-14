@@ -105,7 +105,10 @@ async function run() {
     for (const step of STEPS) {
       await page.goto(`${BASE}/#${step.hash}`);
       await page.waitForTimeout(step.wait ?? 600);
-      if (step.scroll) await page.mouse.wheel(0, step.scroll);
+      if (step.scroll) {
+        await page.evaluate((y) => window.scrollTo(0, y), step.scroll);
+        await page.waitForTimeout(400);
+      }
       if (step.click) {
         for (const selector of step.click) {
           const locator = page.locator(selector).first();

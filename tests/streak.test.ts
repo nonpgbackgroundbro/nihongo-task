@@ -47,7 +47,8 @@ describe('computeStreak', () => {
     const result = computeStreak(['2026-03-08', '2026-03-10'], '2026-03-10');
     expect(result.current).toBe(1);
     expect(result.longest).toBe(1);
-    expect(result.broken).toBe(false);
+    // 目前的 1 天是在中斷之後重新開始的
+    expect(result.broken).toBe(true);
     expect(result.lastBreakDay).toBe('2026-03-09');
   });
 

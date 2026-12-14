@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import * as wanakana from 'wanakana';
 import { useStore } from '../../app/store';
 import { Badge, Button, Card, EmptyState, cx } from '../../ui/primitives';
@@ -75,7 +75,11 @@ export function filterWords(
 
 export function LibraryPage() {
   const { dataset, cardsByItem, stars, settings } = useStore();
-  const [filters, setFilters] = useState<LibraryFilters>(DEFAULT_FILTERS);
+  const [searchParams] = useSearchParams();
+  const [filters, setFilters] = useState<LibraryFilters>(() => {
+    const lesson = searchParams.get('lesson');
+    return lesson ? { ...DEFAULT_FILTERS, lesson: Number(lesson) } : DEFAULT_FILTERS;
+  });
   const [visible, setVisible] = useState(60);
   const [tab, setTab] = useState<'words' | 'counters'>('words');
   const [selectMode, setSelectMode] = useState(false);
