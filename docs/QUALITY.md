@@ -43,9 +43,32 @@ npx lighthouse http://localhost:4188/ \
 | 類型 | 指令 | 結果 |
 |---|---|---|
 | 邏輯（Vitest） | `npm test` | 88 passed / 88 |
-| 端對端（Playwright，手機 390×844 與桌機 1280×800） | `npm run test:e2e` | 74 passed / 74 |
+| 端對端（Playwright，手機 390×844 與桌機 1280×800） | `npm run test:e2e` | 82 passed / 82 |
 | 資料驗證 | `npm run data:validate` | 0 error / 0 warning |
 | 建置 | `npm run build` | 成功 |
+
+Playwright 情境分佈（每個情境都跑手機與桌機兩個視窗）：
+
+| 檔案 | 情境數 | 內容 |
+|---|---:|---|
+| `e2e/mvp.spec.ts` | 5 | 首次使用→完成一輪→重整後進度仍在、卡片加入錯題本／Z 鍵撤銷、單字庫搜尋與詳情、離線完成閃卡、底部分頁與安全區 |
+| `e2e/practice.spec.ts` | 5 | 日→中／中→日／讀音／量詞題、錯題本生命週期（答錯→連續答對 3 次移出→歷史保留） |
+| `e2e/speech.spec.ts` | 6 | 聽音選字、聽寫（羅馬字轉假名）、輸入錯誤顯示正解、IME 組字不干擾、無日文語音時的降級 |
+| `e2e/counters.spec.ts` | 5 | 量詞速查表（16 類、易錯）、三種量詞題型、量詞加入每日複習、牌組生命週期、收藏作為範圍 |
+| `e2e/stats.spec.ts` | 5 | 熟練度地圖跳轉、跨日連續與補救、有效學習日門檻、空狀態、一輪後統計增加 |
+| `e2e/a11y.spec.ts` | 6 | axe（WCAG 2.0/2.1 A+AA）× 10 畫面 × 淺色／深色、圖示按鈕名稱、減少動畫、鍵盤操作、aria-live 與焦點 |
+| `e2e/pwa.spec.ts` | 4 | manifest、SW 預快取、更新提示不自動重整、離線切換分頁 |
+| `e2e/backup.spec.ts` | 2 | 匯出→清除→匯入還原、損壞檔案被拒絕 |
+| `e2e/smoke.spec.ts` | 3 | 18 條路由無 console error／未處理 rejection、未知路由不白畫面、載入失敗可重試 |
+
+### 驗證失敗會讓建置失敗（實測）
+
+```bash
+# 加入不合法的詞性 override
+npm run build   # → exit=1，訊息：invalid pos: L01-0001:形容詞
+# 移除後
+npm run build   # → exit=0
+```
 
 ## 無障礙
 
