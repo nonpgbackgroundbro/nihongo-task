@@ -51,10 +51,16 @@ async function seedDemo(page) {
     await page.waitForTimeout(600);
     for (let i = 0; i < (SEED_LEVEL === 'light' ? 3 : 30); i += 1) {
       if (await page.getByText('這一輪完成').count()) break;
-      const reveal = page.getByRole('button', { name: '顯示答案' });
-      if (await reveal.count()) {
-        await reveal.click();
+      const option = page.locator('[data-study-quiz] [data-option]').first();
+      if (await option.count()) {
+        await option.click();
         await page.waitForTimeout(50);
+      } else {
+        const reveal = page.getByRole('button', { name: '顯示答案' });
+        if (await reveal.count()) {
+          await reveal.click();
+          await page.waitForTimeout(50);
+        }
       }
       const pattern = i % 6 === 0 ? /^1\. 忘了/ : i % 4 === 0 ? /^2\. 困難/ : /^3\. 記得/;
       const button = page.getByRole('button', { name: pattern });

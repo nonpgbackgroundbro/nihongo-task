@@ -79,20 +79,26 @@ test.describe('無障礙與深淺主題', () => {
     await resetApp(page);
     await page.goto('/#/study');
     await page.waitForTimeout(900);
-    await expect(page.getByText('點一下或按空白鍵看答案')).toBeVisible();
-    await page.keyboard.press('Space');
+    // 新卡先以鍵盤作答（1 = 第一個選項）
+    await expect(page.locator('[data-study-quiz]')).toBeVisible();
+    await page.keyboard.press('1');
+    await expect(page.getByText(/答對了|答錯了/)).toBeVisible();
     await expect(page.getByText(/1\. 忘了/)).toBeVisible();
     await page.keyboard.press('3');
     await page.waitForTimeout(200);
     await expect(page.getByText('第 2 /', { exact: false })).toBeVisible();
-    // 撤銷：Z 鍵
+
+    // 撤銷：Z 鍵，回到同一張卡要能重新作答
     await page.keyboard.press('z');
     await page.waitForTimeout(400);
-    await expect(page.getByText('第 1 /', { exact: false })).toBeVisible();
-    // 評分後再以按鈕撤銷
-    await page.keyboard.press('Space');
+    await expect(page.locator('[data-study-quiz]')).toBeVisible();
+    await page.keyboard.press('2');
+    await expect(page.getByText(/答對了|答錯了/)).toBeVisible();
     await page.keyboard.press('4');
     await page.waitForTimeout(200);
+    await expect(page.getByText('第 2 /', { exact: false })).toBeVisible();
+
+    // 以按鈕撤銷
     await page.getByRole('button', { name: '撤銷上一張評分' }).click();
     await page.waitForTimeout(400);
     await expect(page.getByText('第 1 /', { exact: false })).toBeVisible();

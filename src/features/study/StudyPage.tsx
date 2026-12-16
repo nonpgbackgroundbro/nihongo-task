@@ -7,6 +7,7 @@ import { Flashcard } from './Flashcard';
 import { DeckPickerDialog } from '../library/DeckPickerDialog';
 import { addToWrongbook, toggleStar } from '../../db/repository';
 import { SESSION_SIZE } from '../../domain/constants';
+import { buildStudyQuestion, needsQuiz } from '../../domain/studyQuestion';
 
 export function StudyPage() {
   const { dataset, settings, scheduler, stars, cardsByItem, wrongbook, refresh } = useStore();
@@ -26,9 +27,9 @@ export function StudyPage() {
     if (finished && session.summary === null) void session.finish();
   }, [finished, session]);
 
-  const grade = async (value: 1 | 2 | 3 | 4) => {
+  const grade = async (value: 1 | 2 | 3 | 4, quizCorrect?: boolean | null) => {
     setBusy(true);
-    await session.grade(value);
+    await session.grade(value, quizCorrect ?? null);
     setBusy(false);
   };
 
@@ -68,7 +69,10 @@ export function StudyPage() {
           {summary ? (
             <>
               <p className="text-sm text-ink-soft">
-                共 {summary.reviewed} 張・正確率 {summary.accuracy}%（記得＋簡單）
+                共 {summary.reviewed} 張
+                {summary.quizAsked > 0
+                  ? `・答題正確率 ${summary.accuracy}%（答對 ${summary.quizCorrect} / 作答 ${summary.quizAsked}）`
+                  : '・這一輪沒有需要作答的卡（熟卡快速複習）'}
               </p>
               <div className="grid grid-cols-4 gap-2 text-xs">
                 <div className="rounded-xl bg-danger-soft py-2 text-danger">
@@ -141,6 +145,7 @@ export function StudyPage() {
       </div>
 
       <Flashcard
+        key={`${current.card.key}:${session.index}`}
         itemType={current.itemType}
         itemId={current.itemId}
         direction={current.direction}
@@ -150,6 +155,15 @@ export function StudyPage() {
         showReading={settings.showReading}
         scheduler={scheduler}
         starred={stars.has(itemKey)}
+        question={
+          needsQuiz(current.card)
+            ? buildStudyQuestion(
+                { words: dataset.words, counters: dataset.counters },
+                current.card,
+                `${current.card.key}-${current.card.reps}`,
+              )
+            : null
+        }
         busy={busy}
         onToggleStar={async () => {
           await toggleStar(current.itemType, current.itemId, new Date());

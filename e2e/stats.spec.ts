@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { collectErrors, goToTab, resetApp } from './helpers';
+import { collectErrors, goToTab, resetApp, revealStudyCard } from './helpers';
 
 /** 直接寫入 reviewLog 以模擬多日學習紀錄（用於驗證連續天數與補救）。 */
 async function seedReviews(
@@ -136,8 +136,7 @@ test.describe('統計頁、熟練度地圖、連續天數與補救', () => {
     await page.goto('/#/study');
     await page.waitForTimeout(900);
     for (let i = 0; i < 6; i += 1) {
-      const reveal = page.getByRole('button', { name: '顯示答案' });
-      if (await reveal.count()) await reveal.click();
+      await revealStudyCard(page);
       const good = page.getByRole('button', { name: /^3\. 記得/ });
       if (!(await good.count())) break;
       await good.click();

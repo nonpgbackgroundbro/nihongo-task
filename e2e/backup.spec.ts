@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { collectErrors, resetApp } from './helpers';
+import { collectErrors, resetApp, revealStudyCard } from './helpers';
 
 test.describe('備份：匯出 → 清除 → 匯入', () => {
   test('匯出後清除資料，再匯入可完整還原', async ({ page }) => {
@@ -10,8 +10,7 @@ test.describe('備份：匯出 → 清除 → 匯入', () => {
     await page.goto('/#/study');
     await page.waitForTimeout(900);
     for (let i = 0; i < 6; i += 1) {
-      const reveal = page.getByRole('button', { name: '顯示答案' });
-      if (await reveal.count()) await reveal.click();
+      await revealStudyCard(page);
       const good = page.getByRole('button', { name: /^3\. 記得/ });
       if (!(await good.count())) break;
       await good.click();
@@ -60,8 +59,7 @@ test.describe('備份：匯出 → 清除 → 匯入', () => {
     await resetApp(page);
     await page.goto('/#/study');
     await page.waitForTimeout(900);
-    const reveal = page.getByRole('button', { name: '顯示答案' });
-    if (await reveal.count()) await reveal.click();
+    await revealStudyCard(page);
     await page.getByRole('button', { name: /^3\. 記得/ }).click();
     await page.waitForTimeout(200);
 

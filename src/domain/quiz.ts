@@ -82,7 +82,8 @@ export interface QuizScope {
   lessons: [number, number] | null;
   wordIds: string[] | null;
   counterCats: string[] | null;
-  /** 量詞題的類別（未指定則全部）。 */
+  /** 只抽指定 id 的量詞（複習卡單題用）；null 表示不限制。 */
+  counterIds?: string[] | null;
 }
 
 export interface QuizRequest {
@@ -234,7 +235,9 @@ function generateCounterQuiz(dataset: Dataset, request: QuizRequest, rng: Rng): 
   const scoped = request.scope.counterCats
     ? all.filter((item) => request.scope.counterCats!.includes(item.cat))
     : all;
-  const eligible = scoped.filter((item) => item.reading.trim() !== '');
+  const eligible = scoped
+    .filter((item) => item.reading.trim() !== '')
+    .filter((item) => !request.scope.counterIds || request.scope.counterIds.includes(item.id));
   if (eligible.length === 0) return [];
   const counts = Math.min(request.count, eligible.length);
   const sampled = sampleCounters(eligible, counts, request.stats, rng);

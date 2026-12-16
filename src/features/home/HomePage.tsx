@@ -8,12 +8,18 @@ import { computeStreak } from '../../domain/streak';
 import { EXPORT_REMINDER_DAYS, EXPORT_REMINDER_REVIEWS } from '../../domain/constants';
 import { useStudySession } from '../study/useStudySession';
 import { Onboarding } from './Onboarding';
+import { cardKey } from '../../domain/card';
+import { Alert } from '../../ui/primitives';
+
+/** 「再學 N 個新字」每次手動加學的數量。 */
+const EXTRA_NEW_BATCH = 5;
 
 export function HomePage() {
   const { dataset, settings, logs, attempts, cards, meta, updateSettings } = useStore();
   const navigate = useNavigate();
   const session = useStudySession();
   const [busy, setBusy] = useState(false);
+  const [noMoreNew, setNoMoreNew] = useState(false);
 
   const today = getStudyDay(new Date());
   const queue = session.queuePreview;
@@ -34,6 +40,7 @@ export function HomePage() {
   const minutes = Math.max(1, Math.round((planTotal * 12) / 60));
 
   const goal = Math.max(1, settings.newPerDay + settings.reviewPerDay);
+  const extraNewUsed = Math.max(0, (queue?.used.newWords ?? 0) - settings.newPerDay);
   const exportReminder = useMemo(() => {
     const reviews = logs.length;
     const lastExport = meta.lastExportAt;
@@ -42,6 +49,17 @@ export function HomePage() {
     const daysSince = (Date.now() - lastExport) / 86_400_000;
     return daysSince > EXPORT_REMINDER_DAYS;
   }, [logs.length, meta.lastExportAt]);
+
+  /** 課範圍內、尚未建立任何啟用方向卡片的單字數。 */
+  const availableNew = useMemo(() => {
+    const keys = new Set(cards.map((card) => card.key));
+    return dataset.words.filter(
+      (word) =>
+        word.lesson >= settings.lessonMin &&
+        word.lesson <= settings.lessonMax &&
+        settings.enabledDirections.some((direction) => !keys.has(cardKey('word', word.id, direction))),
+    ).length;
+  }, [cards, dataset, settings]);
 
   const startReview = async () => {
     setBusy(true);
@@ -54,9 +72,13 @@ export function HomePage() {
   const practiceRandom = () => navigate('/practice/session?mode=jp2zh&scope=all&count=10&from=home');
   const learnMore = async () => {
     setBusy(true);
-    const items = await session.start();
+    setNoMoreNew(false);
+    const items = await session.start(EXTRA_NEW_BATCH);
     setBusy(false);
-    if (items.length === 0) return;
+    if (items.length === 0) {
+      setNoMoreNew(true);
+      return;
+    }
     navigate('/study');
   };
 
@@ -110,8 +132,10 @@ export function HomePage() {
           description="沒有到期的卡片。休息一下，或再學幾個新字。"
           action={
             <div className="flex flex-wrap justify-center gap-2">
-              <Button onClick={learnMore} disabled={busy}>
-                再學 5 個新字
+              <Button onClick={learnMore} disabled={busy || availableNew === 0}>
+                {availableNew === 0
+                  ? '範圍內已全部學過'
+                  : `再學 ${Math.min(EXTRA_NEW_BATCH, availableNew)} 個新字`}
               </Button>
               <Button variant="secondary" onClick={practiceRandom}>
                 隨機練習 10 題
@@ -120,6 +144,12 @@ export function HomePage() {
           }
         />
       )}
+
+      {noMoreNew ? (
+        <Alert tone="warning" title="沒有更多新字">
+          課範圍內的新字都學過了。可到設定把範圍調大，或明天再回來。
+        </Alert>
+      ) : null}
 
       <div className="grid grid-cols-2 gap-3">
         <Card className="flex flex-col gap-1">
@@ -162,9 +192,14 @@ export function HomePage() {
             <span>新字</span>
             <span>
               {queue?.used.newWords ?? 0} / {settings.newPerDay}
+              {extraNewUsed > 0 ? `（手動加學 ${extraNewUsed}）` : ''}
             </span>
           </div>
-          <ProgressBar value={queue?.used.newWords ?? 0} max={Math.max(1, settings.newPerDay)} label="新字額度" />
+          <ProgressBar
+            value={Math.min(queue?.used.newWords ?? 0, settings.newPerDay)}
+            max={Math.max(1, settings.newPerDay)}
+            label="新字額度"
+          />
         </div>
         <div className="flex flex-col gap-1">
           <div className="flex items-center justify-between text-xs text-ink-soft">

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { collectErrors, goToTab, resetApp } from './helpers';
+import { collectErrors, goToTab, resetApp, revealStudyCard } from './helpers';
 
 test.describe('量詞、收藏與自訂牌組', () => {
   test('量詞速查表：16 類、易錯標記與朗讀', async ({ page }) => {
@@ -53,8 +53,7 @@ test.describe('量詞、收藏與自訂牌組', () => {
         sawCounter = true;
         break;
       }
-      const reveal = page.getByRole('button', { name: '顯示答案' });
-      if (await reveal.count()) await reveal.click();
+      await revealStudyCard(page);
       const good = page.getByRole('button', { name: /^3\. 記得/ });
       if (!(await good.count())) break;
       await good.click();

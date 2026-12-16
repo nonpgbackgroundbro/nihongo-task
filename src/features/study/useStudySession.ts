@@ -22,7 +22,12 @@ export interface SessionSummary {
   easy: number;
   newLearned: number;
   total: number;
-  accuracy: number;
+  /** 需要作答的卡片數（新卡＋忘記過的卡）。 */
+  quizAsked: number;
+  /** 其中答對的題數。 */
+  quizCorrect: number;
+  /** 答題正確率；沒有需要作答的卡時為 null。 */
+  accuracy: number | null;
   nextDueDistribution: { label: string; count: number }[];
 }
 
@@ -37,7 +42,15 @@ export function useStudySession() {
   const [index, setIndex] = useState(0);
   const [summary, setSummary] = useState<SessionSummary | null>(null);
   const [canUndo, setCanUndo] = useState(false);
-  const counters = useRef({ again: 0, hard: 0, good: 0, easy: 0, newLearned: 0 });
+  const counters = useRef({
+    again: 0,
+    hard: 0,
+    good: 0,
+    easy: 0,
+    newLearned: 0,
+    quizAsked: 0,
+    quizCorrect: 0,
+  });
   const dueBuckets = useRef<Map<string, number>>(new Map());
   const history = useRef<Snapshot[]>([]);
   /** 每張卡片在同一輪最多被排回佇列的次數，避免「忘了」無限循環。 */
@@ -71,22 +84,62 @@ export function useStudySession() {
     });
   }, [cards, logs, scheduler, settings, dataset]);
 
-  const start = useCallback(async () => {
-    if (!scheduler || !queuePreview) return [];
+  /** 使用者明確要求「再學 N 個」時，暫時把當日新卡上限加上 N（不影響其他日的額度）。 */
+  const buildExtraQueue = useCallback(
+    (extraNewWords: number): QueueResult | null => {
+      if (!scheduler) return null;
+      const now = new Date();
+      return buildQueue({
+        cards,
+        logs: logs.map((log) => ({
+          studyDay: log.studyDay,
+          cardKey: log.cardKey,
+          wasNew: log.wasNew,
+          itemType: log.itemType,
+        })),
+        settings: {
+          newPerDay: settings.newPerDay + extraNewWords,
+          reviewPerDay: settings.reviewPerDay,
+          enabledDirections: settings.enabledDirections,
+          lessonMin: settings.lessonMin,
+          lessonMax: settings.lessonMax,
+          countersEnabled: settings.countersEnabled,
+          counterNewPerDay: settings.counterNewPerDay,
+        },
+        words: dataset.words,
+        counters: dataset.counters,
+        now,
+        seed: `extra-${getStudyDay(now)}-${extraNewWords}`,
+      });
+    },
+    [cards, dataset, logs, scheduler, settings],
+  );
+
+  const start = useCallback(async (extraNewWords = 0) => {
+    const queue = extraNewWords > 0 ? buildExtraQueue(extraNewWords) : queuePreview;
+    if (!scheduler || !queue) return [];
     const now = new Date();
-    const due: SessionItem[] = queuePreview.due.slice(0, SESSION_SIZE).map((card) => ({
+    const due: SessionItem[] = queue.due.slice(0, SESSION_SIZE).map((card) => ({
       itemType: card.itemType,
       itemId: card.itemId,
       direction: card.direction,
       card,
     }));
-    const fresh: NewQueueItem[] = queuePreview.new.slice(0, Math.max(0, SESSION_SIZE - due.length));
+    const fresh: NewQueueItem[] = queue.new.slice(0, Math.max(0, SESSION_SIZE - due.length));
     const materialized: SessionItem[] = [];
     for (const item of fresh) {
       const card = await ensureCard(item.itemType, item.itemId, item.direction, now);
       materialized.push({ ...item, card });
     }
-    counters.current = { again: 0, hard: 0, good: 0, easy: 0, newLearned: 0 };
+    counters.current = {
+      again: 0,
+      hard: 0,
+      good: 0,
+      easy: 0,
+      newLearned: 0,
+      quizAsked: 0,
+      quizCorrect: 0,
+    };
     dueBuckets.current = new Map();
     history.current = [];
     historyCounters.current = [];
@@ -97,12 +150,12 @@ export function useStudySession() {
     setCanUndo(false);
     await refresh();
     return [...due, ...materialized];
-  }, [queuePreview, refresh, scheduler]);
+  }, [buildExtraQueue, queuePreview, refresh, scheduler]);
 
   const current = items && index < items.length ? items[index]! : null;
 
   const grade = useCallback(
-    async (value: GradeValue) => {
+    async (value: GradeValue, quizCorrect: boolean | null = null) => {
       if (!scheduler || !items || !current) return;
       const now = new Date();
       const before = current.card.state;
@@ -114,6 +167,10 @@ export function useStudySession() {
       if (value === 3) counters.current.good += 1;
       if (value === 4) counters.current.easy += 1;
       if (before === 'new') counters.current.newLearned += 1;
+      if (quizCorrect !== null) {
+        counters.current.quizAsked += 1;
+        if (quizCorrect) counters.current.quizCorrect += 1;
+      }
 
       const diff = result.card.dueAt - now.getTime();
       const bucket = diff <= 0 ? '現在' : diff < 3_600_000 ? '1 小時內' : diff < 86_400_000 ? '1 天內' : '1 天以上';
@@ -156,7 +213,9 @@ export function useStudySession() {
       easy: c.easy,
       newLearned: c.newLearned,
       total,
-      accuracy: total === 0 ? 0 : Math.round(((c.good + c.easy) / total) * 100),
+      quizAsked: c.quizAsked,
+      quizCorrect: c.quizCorrect,
+      accuracy: c.quizAsked === 0 ? null : Math.round((c.quizCorrect / c.quizAsked) * 100),
       nextDueDistribution: [...dueBuckets.current.entries()].map(([label, count]) => ({ label, count })),
     });
     await updateMeta({ sessionCount: meta.sessionCount + 1, lastStudyDay: getStudyDay(new Date()) });
@@ -177,7 +236,15 @@ export function useStudySession() {
     history.current = [];
     historyCounters.current = [];
     requeues.current = new Map();
-    counters.current = { again: 0, hard: 0, good: 0, easy: 0, newLearned: 0 };
+    counters.current = {
+      again: 0,
+      hard: 0,
+      good: 0,
+      easy: 0,
+      newLearned: 0,
+      quizAsked: 0,
+      quizCorrect: 0,
+    };
     dueBuckets.current = new Map();
   }, []);
 

@@ -46,6 +46,24 @@ export async function dismissOnboarding(page: Page) {
   }
 }
 
+/**
+ * 顯示目前複習卡的答案。
+ * 新卡與忘記過的卡會先出 4 選 1（測試一律選第一個選項），其餘卡片直接翻面。
+ */
+export async function revealStudyCard(page: Page) {
+  const option = page.locator('[data-study-quiz] [data-option]').first();
+  if (await option.count()) {
+    await option.click();
+    await page.waitForTimeout(80);
+    return;
+  }
+  const reveal = page.getByRole('button', { name: '顯示答案' });
+  if (await reveal.count()) {
+    await reveal.click();
+    await page.waitForTimeout(60);
+  }
+}
+
 /** 完成一輪閃卡（全部按「記得」）。回傳評分次數。 */
 export async function completeStudyRound(page: Page, maxGradings = 40): Promise<number> {
   await page.goto('/#/study');
@@ -53,11 +71,7 @@ export async function completeStudyRound(page: Page, maxGradings = 40): Promise<
   let gradings = 0;
   for (let i = 0; i < maxGradings; i += 1) {
     if (await page.getByText('這一輪完成').count()) break;
-    const reveal = page.getByRole('button', { name: '顯示答案' });
-    if (await reveal.count()) {
-      await reveal.click();
-      await page.waitForTimeout(60);
-    }
+    await revealStudyCard(page);
     const good = page.getByRole('button', { name: /^3\. 記得/ });
     if (!(await good.count())) break;
     await good.click();

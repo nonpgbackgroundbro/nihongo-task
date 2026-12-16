@@ -42,8 +42,8 @@ npx lighthouse http://localhost:4188/ \
 
 | 類型 | 指令 | 結果 |
 |---|---|---|
-| 邏輯（Vitest） | `npm test` | 88 passed / 88 |
-| 端對端（Playwright，手機 390×844 與桌機 1280×800） | `npm run test:e2e` | 82 passed / 82 |
+| 邏輯（Vitest） | `npm test` | 100 passed / 100 |
+| 端對端（Playwright，手機 390×844 與桌機 1280×800） | `npm run test:e2e` | 84 passed / 84 |
 | 資料驗證 | `npm run data:validate` | 0 error / 0 warning |
 | 建置 | `npm run build` | 成功 |
 
@@ -51,7 +51,7 @@ Playwright 情境分佈（每個情境都跑手機與桌機兩個視窗）：
 
 | 檔案 | 情境數 | 內容 |
 |---|---:|---|
-| `e2e/mvp.spec.ts` | 5 | 首次使用→完成一輪→重整後進度仍在、卡片加入錯題本／Z 鍵撤銷、單字庫搜尋與詳情、離線完成閃卡、底部分頁與安全區 |
+| `e2e/mvp.spec.ts` | 6 | 首次使用→完成一輪→重整後進度仍在（含答題正確率）、額度用完後手動加學、卡片加入錯題本／Z 鍵撤銷、單字庫搜尋與詳情、離線完成閃卡、底部分頁與安全區 |
 | `e2e/practice.spec.ts` | 5 | 日→中／中→日／讀音／量詞題、錯題本生命週期（答錯→連續答對 3 次移出→歷史保留） |
 | `e2e/speech.spec.ts` | 6 | 聽音選字、聽寫（羅馬字轉假名）、輸入錯誤顯示正解、IME 組字不干擾、無日文語音時的降級 |
 | `e2e/counters.spec.ts` | 5 | 量詞速查表（16 類、易錯）、三種量詞題型、量詞加入每日複習、牌組生命週期、收藏作為範圍 |
@@ -83,7 +83,7 @@ npm run build   # → exit=0
 
 - `mobile` = 390×844（deviceScaleFactor 2）
 - `desktop` = 1280×800
-- 序號 30 以後為深色模式
+- 序號 30–36 為深色模式；40 以後是後續修正（練習範圍滑桿、卡片動作、設定、複習作答）的截圖
 
 重跑截圖：
 
