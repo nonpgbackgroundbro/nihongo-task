@@ -8,6 +8,7 @@ import { DeckPickerDialog } from '../library/DeckPickerDialog';
 import { addToWrongbook, toggleStar } from '../../db/repository';
 import { SESSION_SIZE } from '../../domain/constants';
 import { buildStudyQuestion, needsQuiz } from '../../domain/studyQuestion';
+import { CheckCircleIcon, UndoIcon } from '../../ui/icons';
 
 export function StudyPage() {
   const { dataset, settings, scheduler, stars, cardsByItem, wrongbook, refresh } = useStore();
@@ -53,7 +54,7 @@ export function StudyPage() {
   if (session.items.length === 0) {
     return (
       <EmptyState
-        title="今天完成了 🎉"
+        title="今天完成了"
         description="目前沒有到期卡片，也沒有可引入的新字。明天見！"
         action={<Button onClick={() => navigate('/')}>回首頁</Button>}
       />
@@ -65,7 +66,10 @@ export function StudyPage() {
     return (
       <div className="flex flex-col gap-4">
         <Card className="nt-pop flex flex-col gap-3 text-center">
-          <h2 className="text-lg font-bold">這一輪完成 🎉</h2>
+          <h2 className="flex items-center justify-center gap-2 text-lg font-bold">
+            <CheckCircleIcon size={22} className="text-success" />
+            這一輪完成
+          </h2>
           {summary ? (
             <>
               <p className="text-sm text-ink-soft">
@@ -140,7 +144,7 @@ export function StudyPage() {
           <ProgressBar value={session.index} max={Math.max(1, session.items.length)} label="本輪進度" />
         </div>
         <IconButton label="撤銷上一張評分" onClick={() => void session.undo()} disabled={!session.canUndo}>
-          <span aria-hidden>↩︎</span>
+          <UndoIcon size={20} />
         </IconButton>
       </div>
 

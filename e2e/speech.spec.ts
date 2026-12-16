@@ -21,7 +21,7 @@ test.describe('發音、聽音選字、聽寫', () => {
     const options = page.locator('main li button');
     await expect(options).toHaveCount(4);
     // 不顯示讀音（題幹只有「聽發音」）
-    await expect(page.getByText('🔊 聽發音')).toBeVisible();
+    await expect(page.getByText('聽發音', { exact: true })).toBeVisible();
     await options.first().click();
     await expect(page.getByText(/答對了|答錯了/)).toBeVisible();
     expect(errors).toEqual([]);

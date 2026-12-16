@@ -7,6 +7,7 @@ import { RubyText } from '../../ui/RubyText';
 import { useSpeech, speechTextForReading } from '../speech';
 import { isLeech } from '../../domain/mastery';
 import { counterLabel, gradeChoice, type Question } from '../../domain/quiz';
+import { CheckCircleIcon, CloseIcon, FlameIcon, FolderPlusIcon, NotebookIcon, SpeakerIcon, StarIcon } from '../../ui/icons';
 
 export interface FlashcardProps {
   itemType: 'word' | 'counter';
@@ -151,7 +152,12 @@ export function Flashcard({
       <Card className="nt-flip flex min-h-[46dvh] flex-col items-center justify-center gap-4 text-center">
         <div className="flex items-center gap-2 text-xs text-ink-soft">
           <Badge tone="neutral">{DIRECTION_LABEL[direction] ?? direction}</Badge>
-          {isLeech(card) ? <Badge tone="danger">🔥 頑固字</Badge> : null}
+          {isLeech(card) ? (
+            <Badge tone="danger" className="inline-flex items-center gap-1">
+              <FlameIcon size={13} />
+              頑固字
+            </Badge>
+          ) : null}
           {card.state === 'new' ? <Badge tone="primary">新卡</Badge> : null}
         </div>
 
@@ -160,7 +166,10 @@ export function Flashcard({
             <p className="text-xs font-semibold text-ink-soft">{question.promptLabel}</p>
             {question.mode === 'listen' ? (
               <>
-                <p className="jp text-3xl font-bold">🔊 聽發音</p>
+                <p className="jp flex items-center gap-2 text-3xl font-bold">
+                  <SpeakerIcon size={28} />
+                  聽發音
+                </p>
                 <Button variant="secondary" onClick={speak}>
                   再播放一次
                 </Button>
@@ -188,12 +197,22 @@ export function Flashcard({
         ) : revealed ? (
           <div className="flex w-full flex-col items-center gap-3">
             {question ? (
-              <p className={cx('text-base font-bold', correct ? 'text-success' : 'text-danger')}>
+              <p
+                className={cx(
+                  'flex items-center gap-1.5 text-base font-bold',
+                  correct ? 'text-success' : 'text-danger',
+                )}
+              >
+                {correct ? (
+                  <CheckCircleIcon size={18} />
+                ) : selected === null ? null : (
+                  <CloseIcon size={18} />
+                )}
                 {correct
-                  ? '✅ 答對了'
+                  ? '答對了'
                   : selected === null
                     ? '未作答'
-                    : `❌ 答錯了，正解：${correctOption ?? ''}`}
+                    : `答錯了，正解：${correctOption ?? ''}`}
               </p>
             ) : null}
             <p className="jp text-4xl font-bold leading-tight">
@@ -230,21 +249,21 @@ export function Flashcard({
         <div className="mt-2 flex items-center gap-1">
           {speech.available ? (
             <IconButton label="播放發音" onClick={speak}>
-              <span aria-hidden>🔊</span>
+              <SpeakerIcon size={20} />
             </IconButton>
           ) : null}
           <IconButton label={starred ? '取消收藏' : '加入收藏'} onClick={onToggleStar} aria-pressed={starred}>
-            <span aria-hidden>{starred ? '★' : '☆'}</span>
+            <StarIcon size={20} filled={starred} />
           </IconButton>
           <IconButton label="加入牌組" onClick={onAddToDeck}>
-            <span aria-hidden>＋🗂</span>
+            <FolderPlusIcon size={20} />
           </IconButton>
           <IconButton
             label={inWrongbook ? '已在錯題本' : '加入錯題本'}
             onClick={onAddToWrongbook}
             disabled={inWrongbook}
           >
-            <span aria-hidden>{inWrongbook ? '✅' : '📝'}</span>
+            {inWrongbook ? <CheckCircleIcon size={20} /> : <NotebookIcon size={20} />}
           </IconButton>
         </div>
       </Card>

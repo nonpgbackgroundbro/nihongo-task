@@ -3,13 +3,14 @@ import { NavLink, useLocation } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { useStore } from '../app/store';
 import { applyTheme } from '../app/theme';
+import { BooksIcon, CardsIcon, ChartIcon, HomeIcon, PenIcon, SettingsIcon, type IconProps } from './icons';
 
-const NAV_ITEMS: { to: string; label: string; icon: ReactNode }[] = [
-  { to: '/', label: '首頁', icon: <span aria-hidden>🏠</span> },
-  { to: '/study', label: '學習', icon: <span aria-hidden>🃏</span> },
-  { to: '/practice', label: '練習', icon: <span aria-hidden>✍️</span> },
-  { to: '/library', label: '單字庫', icon: <span aria-hidden>📚</span> },
-  { to: '/stats', label: '統計', icon: <span aria-hidden>📈</span> },
+const NAV_ITEMS: { to: string; label: string; Icon: (props: IconProps) => ReactNode }[] = [
+  { to: '/', label: '首頁', Icon: HomeIcon },
+  { to: '/study', label: '學習', Icon: CardsIcon },
+  { to: '/practice', label: '練習', Icon: PenIcon },
+  { to: '/library', label: '單字庫', Icon: BooksIcon },
+  { to: '/stats', label: '統計', Icon: ChartIcon },
 ];
 
 export function BottomNav() {
@@ -30,7 +31,7 @@ export function BottomNav() {
                 }`
               }
             >
-              <span className="text-lg leading-none">{item.icon}</span>
+              <item.Icon size={22} />
               {item.label}
             </NavLink>
           </li>
@@ -92,7 +93,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               aria-current={location.pathname === '/settings' ? 'page' : undefined}
               className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-ink transition-colors hover:bg-primary-soft"
             >
-              <span aria-hidden>⚙️</span>
+              <SettingsIcon size={22} />
             </NavLink>
           </div>
         </div>

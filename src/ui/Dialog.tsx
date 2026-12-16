@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import { CloseIcon } from './icons';
 import { IconButton } from './primitives';
 
 export function Dialog({
@@ -65,7 +66,7 @@ export function Dialog({
             {title}
           </h2>
           <IconButton label="關閉" onClick={onClose}>
-            <span aria-hidden>✕</span>
+            <CloseIcon size={20} />
           </IconButton>
         </header>
         <div className="flex-1 overflow-y-auto px-4 py-4">{children}</div>

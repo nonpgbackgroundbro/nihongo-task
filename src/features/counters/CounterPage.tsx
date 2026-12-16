@@ -4,6 +4,7 @@ import { useStore } from '../../app/store';
 import { Badge, Button, Card, EmptyState, cx } from '../../ui/primitives';
 import { useSpeech, speechTextForReading } from '../speech';
 import type { CounterItem } from '../../domain/types';
+import { SpeakerIcon } from '../../ui/icons';
 
 export function CounterPage() {
   const { dataset, settings, updateSettings } = useStore();
@@ -122,8 +123,13 @@ function CounterCell({ item, onSpeak }: { item: CounterItem; onSpeak?: () => voi
       <div className="flex items-center justify-between gap-1">
         <span className="text-xs text-ink-soft">{item.meaning}</span>
         {onSpeak ? (
-          <button type="button" aria-label={`朗讀 ${label}`} className="min-h-11 min-w-11 text-lg" onClick={onSpeak}>
-            🔊
+          <button
+            type="button"
+            aria-label={`朗讀 ${label}`}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center text-ink"
+            onClick={onSpeak}
+          >
+            <SpeakerIcon size={20} />
           </button>
         ) : null}
       </div>

@@ -8,6 +8,7 @@ import type { Word } from '../../domain/types';
 import { classifyMastery, type Mastery } from '../../domain/mastery';
 import { POS_VALUES } from '../../domain/types';
 import { RubyText } from '../../ui/RubyText';
+import { ArrowRightIcon, FlameIcon, StarIcon } from '../../ui/icons';
 
 export type MasteryFilter = 'all' | Mastery | 'leech';
 
@@ -130,7 +131,10 @@ export function LibraryPage() {
       {tab === 'counters' ? (
         <Link to="/counters" className="rounded-[var(--radius-card)] border border-line bg-surface p-4 text-sm">
           量詞速查表與測驗（16 類）
-          <span className="ml-2 font-semibold text-primary">前往 →</span>
+          <span className="ml-2 inline-flex items-center gap-1 font-semibold text-primary">
+            前往
+            <ArrowRightIcon size={16} />
+          </span>
         </Link>
       ) : (
         <>
@@ -350,8 +354,16 @@ export function WordRowContent({ word }: { word: Word }) {
           <span className="text-base font-semibold">
             <RubyText jp={word.jp} reading={word.reading} show={settings.showReading} />
           </span>
-          {stars.has(`word:${word.id}`) ? <span aria-label="已收藏">★</span> : null}
-          {leech ? <span aria-label="頑固字">🔥</span> : null}
+          {stars.has(`word:${word.id}`) ? (
+            <span role="img" aria-label="已收藏" className="text-warning">
+              <StarIcon size={15} filled />
+            </span>
+          ) : null}
+          {leech ? (
+            <span role="img" aria-label="頑固字" className="text-warning">
+              <FlameIcon size={15} />
+            </span>
+          ) : null}
         </span>
         <span className="truncate text-sm text-ink-soft">
           第 {word.lesson} 課・{word.zh}

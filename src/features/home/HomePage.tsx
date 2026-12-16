@@ -10,6 +10,7 @@ import { useStudySession } from '../study/useStudySession';
 import { Onboarding } from './Onboarding';
 import { cardKey } from '../../domain/card';
 import { Alert } from '../../ui/primitives';
+import { CheckCircleIcon, FlameIcon, ShieldIcon } from '../../ui/icons';
 
 /** 「再學 N 個新字」每次手動加學的數量。 */
 const EXTRA_NEW_BATCH = 5;
@@ -92,11 +93,15 @@ export function HomePage() {
         <ProgressRing value={Math.min(stats.done, goal)} max={goal} label={`今日進度 ${stats.done} 項`} />
         <div className="flex flex-1 flex-col gap-2">
           <div className="flex items-center gap-2">
-            <span className="text-2xl font-bold">🔥 {stats.streak.current}</span>
+            <span className="flex items-center gap-1 text-2xl font-bold">
+              <FlameIcon size={24} className="text-warning" />
+              {stats.streak.current}
+            </span>
             <span className="text-sm text-ink-soft">天連續</span>
             {stats.streak.protections > 0 ? (
-              <Badge tone="primary" className="ml-auto">
-                🛟 補救 {stats.streak.protections}
+              <Badge tone="primary" className="ml-auto inline-flex items-center gap-1">
+                <ShieldIcon size={14} />
+                補救 {stats.streak.protections}
               </Badge>
             ) : null}
           </div>
@@ -128,7 +133,8 @@ export function HomePage() {
         </Card>
       ) : (
         <EmptyState
-          title="今天完成了 🎉"
+          title="今天完成了"
+          icon={<CheckCircleIcon size={36} className="text-success" />}
           description="沒有到期的卡片。休息一下，或再學幾個新字。"
           action={
             <div className="flex flex-wrap justify-center gap-2">

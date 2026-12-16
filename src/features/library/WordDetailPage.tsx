@@ -8,6 +8,7 @@ import { toggleStar } from '../../db/repository';
 import { formatDueLabel } from '../../domain/srs';
 import { useSpeech, speechTextForReading } from '../speech';
 import { DeckPickerDialog } from './DeckPickerDialog';
+import { ArrowLeftIcon, FolderPlusIcon, SpeakerIcon, StarIcon } from '../../ui/icons';
 
 export function WordDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -61,8 +62,9 @@ export function WordDetailPage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-2">
-        <Button variant="ghost" onClick={() => navigate(-1)}>
-          ← 返回
+        <Button variant="ghost" onClick={() => navigate(-1)} className="inline-flex items-center gap-1">
+          <ArrowLeftIcon size={18} />
+          返回
         </Button>
       </div>
 
@@ -77,7 +79,7 @@ export function WordDetailPage() {
           <div className="flex gap-1">
             {speech.available ? (
               <IconButton label="播放發音" onClick={() => speech.speak(speechTextForReading(word.reading))}>
-                <span aria-hidden>🔊</span>
+                <SpeakerIcon size={20} />
               </IconButton>
             ) : null}
             <IconButton
@@ -88,10 +90,10 @@ export function WordDetailPage() {
                 await refresh();
               }}
             >
-              <span aria-hidden>{starred ? '★' : '☆'}</span>
+              <StarIcon size={20} filled={starred} />
             </IconButton>
             <IconButton label="加入牌組" onClick={() => setDeckOpen(true)}>
-              <span aria-hidden>＋🗂</span>
+              <FolderPlusIcon size={20} />
             </IconButton>
           </div>
         </div>
@@ -115,10 +117,11 @@ export function WordDetailPage() {
             {speech.available ? (
               <Button
                 variant="ghost"
-                className="mt-2"
+                className="mt-2 inline-flex items-center gap-1.5"
                 onClick={() => speech.speak(word.example)}
               >
-                🔊 朗讀例句
+                <SpeakerIcon size={18} />
+                朗讀例句
               </Button>
             ) : null}
           </div>

@@ -216,3 +216,12 @@
 - 決策：`start(extraNewWords)` 只在這種明確要求時，暫時把 `newPerDay` 加上 N 後重建佇列；其他自動流程仍遵守每日上限。
 - 首頁會顯示剩餘可學字數（「再學 5 個新字」→ 不足時顯示實際可學數），全部學過則停用按鈕並說明原因。
 - 今日額度超過目標時顯示「（手動加學 N）」，進度條維持在上限，不會看起來像壞掉。
+
+### D-046 emoji 全面改為內嵌 SVG 圖示
+- 建立 `src/ui/icons.tsx`（首頁、學習、練習、單字庫、統計、設定、火焰、盾牌、星、喇叭、資料夾＋、筆記本、勾、叉、警告、資訊、箭頭、復原等），
+  以 `stroke="currentColor"` 與 `aria-hidden="true"` 為統一規則。
+- 顏色一律沿用主題 token（`text-ink`、`text-ink-soft`、`text-primary`、`text-warning`、`text-success`、`text-danger`），
+  淺色主題為深墨色、深色主題為近白色，語意色也各自有深淺兩套，不寫死黑色或白色，避免與背景融為一體。
+- 原本以文字符號呈現的箭頭、勾叉、星號（→ ← ✓ ✕ ★ ☆ 🔊 ＋🗂 ↩︎）也改為 SVG；只保留「日→中／中→日」這類方向文字標籤。
+- 題目 `promptText` 移除 `🔊`，改由畫面依 `question.mode` 顯示圖示；聽寫提示條件改判斷 `mode === 'dictation'`。
+- 新增 `tests/noEmoji.test.ts` 掃描 `src/**/*.ts(x)` 不得再出現 emoji，並確認圖示使用 `currentColor`。

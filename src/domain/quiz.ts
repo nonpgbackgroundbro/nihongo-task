@@ -203,7 +203,7 @@ export function generateQuiz(dataset: Dataset, request: QuizRequest): Question[]
       return {
         ...base,
         promptLabel: '聽發音，選出正確的日文',
-        promptText: '🔊 聽發音',
+        promptText: '聽發音',
         promptHint: null,
         speakText: word.reading,
         options,
@@ -217,7 +217,7 @@ export function generateQuiz(dataset: Dataset, request: QuizRequest): Question[]
     return {
       ...base,
       promptLabel: '聽發音，輸入假名',
-      promptText: '🔊 聽發音，輸入假名',
+      promptText: '聽發音，輸入假名',
       promptHint: null,
       speakText: word.reading,
       options: null,
@@ -281,7 +281,7 @@ function generateCounterQuiz(dataset: Dataset, request: QuizRequest, rng: Rng): 
       return {
         ...base,
         promptLabel: '聽讀音，選出正確的寫法',
-        promptText: '🔊 聽讀音',
+        promptText: '聽讀音',
         promptHint: null,
         speakText: item.reading,
         options,

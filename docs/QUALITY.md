@@ -42,7 +42,7 @@ npx lighthouse http://localhost:4188/ \
 
 | 類型 | 指令 | 結果 |
 |---|---|---|
-| 邏輯（Vitest） | `npm test` | 100 passed / 100 |
+| 邏輯（Vitest） | `npm test` | 102 passed / 102 |
 | 端對端（Playwright，手機 390×844 與桌機 1280×800） | `npm run test:e2e` | 84 passed / 84 |
 | 資料驗證 | `npm run data:validate` | 0 error / 0 warning |
 | 建置 | `npm run build` | 成功 |
@@ -83,7 +83,7 @@ npm run build   # → exit=0
 
 - `mobile` = 390×844（deviceScaleFactor 2）
 - `desktop` = 1280×800
-- 序號 30–36 為深色模式；40 以後是後續修正（練習範圍滑桿、卡片動作、設定、複習作答）的截圖
+- 序號 30–36 為深色模式；40 以後是後續修正（練習範圍滑桿、卡片動作、設定、複習作答、SVG 圖示）的截圖；60–65 為圖示改版（淺色 60–62、深色 63–65）
 
 重跑截圖：
 

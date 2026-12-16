@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { AlertIcon, CheckIcon, InfoIcon } from './icons';
 
 export function cx(...values: (string | false | null | undefined)[]) {
   return values.filter(Boolean).join(' ');
@@ -218,12 +219,11 @@ export function Alert({
     danger: 'border-danger bg-danger-soft text-danger',
     warning: 'border-warning bg-warning-soft text-warning',
   } as const;
-  const icons = { info: 'ℹ️', success: '✓', danger: '⚠️', warning: '⚠️' } as const;
+  const Icons = { info: InfoIcon, success: CheckIcon, danger: AlertIcon, warning: AlertIcon } as const;
+  const ToneIcon = Icons[tone];
   return (
     <div role={role} className={cx('flex gap-2 rounded-xl border px-3 py-2 text-sm', tones[tone])}>
-      <span aria-hidden className="mt-0.5 shrink-0 font-bold">
-        {icons[tone]}
-      </span>
+      <ToneIcon size={18} className="mt-0.5 shrink-0" />
       <div className="flex-1">
         {title ? <p className="font-semibold">{title}</p> : null}
         <div>{children}</div>

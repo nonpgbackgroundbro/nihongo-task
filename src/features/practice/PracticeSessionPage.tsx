@@ -5,6 +5,7 @@ import { Alert, Badge, Button, Card, EmptyState, IconButton, ProgressBar, cx } f
 import { usePracticeSession } from './usePracticeSession';
 import { KanaInput } from './KanaInput';
 import { useSpeech, speechTextForReading } from '../speech';
+import { ArrowRightIcon, CheckCircleIcon, CheckIcon, CloseIcon, SpeakerIcon } from '../../ui/icons';
 
 const OPTION_KEYS = ['1', '2', '3', '4'];
 
@@ -114,7 +115,7 @@ export function PracticeSessionPage() {
                         <span className="jp font-semibold">{word?.jp ?? `${counter?.num ?? ''}${counter?.counter ?? ''}`}</span>
                         <span className="ml-2 text-ink-soft">{word?.zh ?? counter?.reading}</span>
                       </span>
-                      <span aria-hidden>→</span>
+                      <ArrowRightIcon size={16} className="shrink-0 text-ink-soft" />
                     </button>
                   </li>
                 );
@@ -167,9 +168,7 @@ export function PracticeSessionPage() {
                 className="size-16 bg-primary-soft"
                 onClick={() => speech.speak(speechTextForReading(question.speakText!))}
               >
-                <span aria-hidden className="text-2xl">
-                  🔊
-                </span>
+                <SpeakerIcon size={28} />
               </IconButton>
             ) : null}
             <p className="text-sm text-ink-soft">{question.promptText}</p>
@@ -191,7 +190,7 @@ export function PracticeSessionPage() {
             <p className="text-xs text-ink-soft">
               可用羅馬字輸入，會自動轉成假名；也可用系統日文輸入法。
             </p>
-            {question.promptText.includes('🔊') && settings.dictationHint ? (
+            {question.mode === 'dictation' && settings.dictationHint ? (
               <button
                 type="button"
                 className="min-h-11 rounded-xl border border-line text-sm"
@@ -234,8 +233,18 @@ export function PracticeSessionPage() {
                       {index + 1}
                     </span>
                     <span className="jp flex-1 text-base">{option}</span>
-                    {state === 'correct' ? <span aria-hidden>✓ 正確</span> : null}
-                    {state === 'wrong' ? <span aria-hidden>✕ 你選的</span> : null}
+                    {state === 'correct' ? (
+                      <span className="inline-flex shrink-0 items-center gap-1 text-success">
+                        <CheckIcon size={16} />
+                        正確
+                      </span>
+                    ) : null}
+                    {state === 'wrong' ? (
+                      <span className="inline-flex shrink-0 items-center gap-1 text-danger">
+                        <CloseIcon size={16} />
+                        你選的
+                      </span>
+                    ) : null}
                   </button>
                 </li>
               );
@@ -248,7 +257,7 @@ export function PracticeSessionPage() {
         {feedback ? (
           <Card className={cx('nt-pop flex flex-col gap-2')}>
             <div className={cx('flex items-center gap-2 text-base font-bold', feedback.correct ? 'text-success' : 'text-danger')}>
-              <span aria-hidden>{feedback.correct ? '✓' : '✕'}</span>
+              {feedback.correct ? <CheckCircleIcon size={18} /> : <CloseIcon size={18} />}
               {feedback.correct ? '答對了' : `答錯了，正確答案：${question.answer}`}
             </div>
             {practice.mode === 'listen' || practice.mode === 'dictation' ? null : (

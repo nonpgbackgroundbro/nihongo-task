@@ -4,6 +4,7 @@ import { useStore } from '../../app/store';
 import { Badge, Card, EmptyState } from '../../ui/primitives';
 import { addStudyDays, getStudyDay, studyDayRange } from '../../domain/studyDay';
 import { computeStreak } from '../../domain/streak';
+import { FlameIcon } from '../../ui/icons';
 import {
   accuracyByPos,
   activeDays,
@@ -161,7 +162,12 @@ export function StatsPage() {
       <Card className="flex flex-col gap-2">
         <h2 className="text-sm font-semibold">連續天數與補救</h2>
         <p className="text-sm">
-          目前 <span className="font-bold">🔥 {streak.current}</span> 天・最長 {streak.longest} 天
+          目前{' '}
+          <span className="inline-flex items-center gap-1 align-middle font-bold">
+            <FlameIcon size={16} className="text-warning" />
+            {streak.current}
+          </span>{' '}
+          天・最長 {streak.longest} 天
         </p>
         <p className="text-sm">補救餘額 {streak.protections} 次（累計獲得 {streak.earnedProtections} 次）</p>
         {streak.protectedDays.length > 0 ? (

@@ -91,13 +91,13 @@ test.describe('統計頁、熟練度地圖、連續天數與補救', () => {
     await page.waitForTimeout(600);
 
     await goToTab(page, '統計');
-    await expect(page.getByText('目前 🔥 9 天・最長 9 天')).toBeVisible();
+    await expect(page.getByText('目前 9 天・最長 9 天')).toBeVisible();
     await expect(page.getByText('補救餘額 0 次（累計獲得 1 次）')).toBeVisible();
     await expect(page.getByText('已自動補救：', { exact: false })).toBeVisible();
 
     // 首頁同步顯示
     await goToTab(page, '首頁');
-    await expect(page.getByText('🔥 9')).toBeVisible();
+    await expect(page.locator('main').getByText('9', { exact: true }).first()).toBeVisible();
     await expect(page.getByText('天連續')).toBeVisible();
 
     expect(errors).toEqual([]);
@@ -115,7 +115,7 @@ test.describe('統計頁、熟練度地圖、連續天數與補救', () => {
     await page.waitForTimeout(600);
     await goToTab(page, '統計');
     // 昨天未達門檻 → 連續中斷，只剩今天 1 天
-    await expect(page.getByText('目前 🔥 1 天・最長 1 天')).toBeVisible();
+    await expect(page.getByText('目前 1 天・最長 1 天')).toBeVisible();
     await expect(page.getByText('最近一次中斷：', { exact: false })).toBeVisible();
     expect(errors).toEqual([]);
   });
