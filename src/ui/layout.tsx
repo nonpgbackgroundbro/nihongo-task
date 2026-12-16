@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { useStore } from '../app/store';
 import { applyTheme } from '../app/theme';
+import { applyUpdate } from '../app/pwa';
 import { BooksIcon, CardsIcon, ChartIcon, HomeIcon, PenIcon, SettingsIcon, type IconProps } from './icons';
 
 const NAV_ITEMS: { to: string; label: string; Icon: (props: IconProps) => ReactNode }[] = [
@@ -57,6 +58,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { settings } = useStore();
   const location = useLocation();
   const [updateReady, setUpdateReady] = useState(false);
+  const [applyingUpdate, setApplyingUpdate] = useState(false);
   const title = useMemo(
     () => TITLES.find(([pattern]) => pattern.test(location.pathname))?.[1] ?? 'Nihongo Task',
     [location.pathname],
@@ -104,8 +106,12 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span>有新版本可以使用。</span>
             <button
               type="button"
-              className="min-h-11 rounded-lg bg-primary px-3 font-semibold text-[var(--color-on-primary)]"
-              onClick={() => window.location.reload()}
+              className="min-h-11 rounded-lg bg-primary px-3 font-semibold text-[var(--color-on-primary)] disabled:opacity-60"
+              disabled={applyingUpdate}
+              onClick={() => {
+                setApplyingUpdate(true);
+                void applyUpdate().finally(() => setApplyingUpdate(false));
+              }}
             >
               重新載入
             </button>

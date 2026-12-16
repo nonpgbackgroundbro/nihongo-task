@@ -225,3 +225,12 @@
 - 原本以文字符號呈現的箭頭、勾叉、星號（→ ← ✓ ✕ ★ ☆ 🔊 ＋🗂 ↩︎）也改為 SVG；只保留「日→中／中→日」這類方向文字標籤。
 - 題目 `promptText` 移除 `🔊`，改由畫面依 `question.mode` 顯示圖示；聽寫提示條件改判斷 `mode === 'dictation'`。
 - 新增 `tests/noEmoji.test.ts` 掃描 `src/**/*.ts(x)` 不得再出現 emoji，並確認圖示使用 `currentColor`。
+
+### D-047 PWA 更新按鈕改為真正啟用等待中的 Service Worker
+- 問題：`registerType: 'prompt'` 下新版 SW 會停在 `waiting`，原本的「重新載入」只做 `location.reload()`，
+  重整仍由舊 active SW 從快取回舊 `index.html`，使用者永遠看不到新版本。
+- 決策：新增 `src/app/pwa.ts` 的 `applyUpdate()`：對 `registration.waiting` 送出 `{ type: 'SKIP_WAITING' }`，
+  輪詢（最多 20 次 × 100ms）直到 `waiting` 清空且 `active.state === 'activated'` 才重新載入；沒有 waiting 或取不到 registration 時直接重新載入。
+- `AppShell` 的更新橫幅按鈕改呼叫 `applyUpdate()`，執行期間停用以避免重複點擊。
+- 測試：`tests/pwa.test.ts`（5 項）覆蓋送出訊息、輪詢成功、逾時仍重整、無 waiting、getRegistration 失敗；
+  `e2e/pwa.spec.ts` 新增實際升版測試（改 `dist/sw.js` → `registration.update()` → 橫幅 → 點擊 → 確認新版 SW 接手），Playwright 共 86 項。

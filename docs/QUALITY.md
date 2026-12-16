@@ -42,8 +42,8 @@ npx lighthouse http://localhost:4188/ \
 
 | 類型 | 指令 | 結果 |
 |---|---|---|
-| 邏輯（Vitest） | `npm test` | 102 passed / 102 |
-| 端對端（Playwright，手機 390×844 與桌機 1280×800） | `npm run test:e2e` | 84 passed / 84 |
+| 邏輯（Vitest） | `npm test` | 107 passed / 107 |
+| 端對端（Playwright，手機 390×844 與桌機 1280×800） | `npm run test:e2e` | 86 passed / 86 |
 | 資料驗證 | `npm run data:validate` | 0 error / 0 warning |
 | 建置 | `npm run build` | 成功 |
 
@@ -57,7 +57,7 @@ Playwright 情境分佈（每個情境都跑手機與桌機兩個視窗）：
 | `e2e/counters.spec.ts` | 5 | 量詞速查表（16 類、易錯）、三種量詞題型、量詞加入每日複習、牌組生命週期、收藏作為範圍 |
 | `e2e/stats.spec.ts` | 5 | 熟練度地圖跳轉、跨日連續與補救、有效學習日門檻、空狀態、一輪後統計增加 |
 | `e2e/a11y.spec.ts` | 6 | axe（WCAG 2.0/2.1 A+AA）× 10 畫面 × 淺色／深色、圖示按鈕名稱、減少動畫、鍵盤操作、aria-live 與焦點 |
-| `e2e/pwa.spec.ts` | 4 | manifest、SW 預快取、更新提示不自動重整、離線切換分頁 |
+| `e2e/pwa.spec.ts` | 5 | manifest、SW 預快取、更新提示不自動重整、離線切換分頁、實際升版啟用 waiting SW |
 | `e2e/backup.spec.ts` | 2 | 匯出→清除→匯入還原、損壞檔案被拒絕 |
 | `e2e/smoke.spec.ts` | 3 | 18 條路由無 console error／未處理 rejection、未知路由不白畫面、載入失敗可重試 |
 
@@ -83,7 +83,7 @@ npm run build   # → exit=0
 
 - `mobile` = 390×844（deviceScaleFactor 2）
 - `desktop` = 1280×800
-- 序號 30–36 為深色模式；40 以後是後續修正（練習範圍滑桿、卡片動作、設定、複習作答、SVG 圖示）的截圖；60–65 為圖示改版（淺色 60–62、深色 63–65）
+- 序號 30–36 為深色模式；40 以後是後續修正（練習範圍滑桿、卡片動作、設定、複習作答、SVG 圖示）的截圖；60–65 為圖示改版（淺色 60–62、深色 63–65）；66–67 為 PWA 更新提示（淺色／深色）
 
 重跑截圖：
 
@@ -91,3 +91,33 @@ npm run build   # → exit=0
 npm run build && npm run preview     # 另一個終端
 SEED_DEMO=1 SCREENSHOT_STEPS='[{"name":"01-home","hash":"/","wait":1500}]' node tools/screenshots.mjs
 ```
+
+## Service Worker 狀態追蹤
+
+### 瀏覽器 DevTools（Chrome / Edge）
+
+1. 開啟 `http://localhost:4188`（或已安裝的 PWA 視窗），按 ⌥⌘I 打開開發者工具。
+2. 切到 **Application** 分頁：
+   - **Service Workers**：看 Status（`activated and is running`）、`#N` 編號、Update 週期，以及右上角 **Update**、**Skip waiting**、**Unregister** 按鈕；下方有 `Update on reload`、`Bypass for network` 等選項。
+   - **Cache Storage**：展開 `workbox-precache-*`，可看目前快取住的 `index.html` 與 `data/*.json`。
+   - **Storage → Clear site data**：卡在舊版時最快復原的方法（會清掉 IndexedDB 學習資料，請先匯出備份）。
+3. 在 Console 用 `navigator.serviceWorker.getRegistration()` 查目前狀態：
+
+```js
+const reg = await navigator.serviceWorker.getRegistration();
+console.log({
+  active: reg?.active?.state,       // 'activated' / 'activating' / 'redundant'
+  waiting: reg?.waiting?.state,     // 新下載好、等接手的新版
+  installing: reg?.installing?.state,
+  controller: navigator.serviceWorker.controller?.state, // null＝首次尚未受控
+});
+```
+
+4. 驗證版本切換：
+   - 在等待中時會看到 `waiting: 'installed'`。
+   - 按下 App 的「重新載入」後應變成 `waiting: null`、`active: 'activated'`，再重整就會載入新版 assets。
+   - 程式端流程：`src/app/pwa.ts` 的 `applyUpdate()` 對 `reg.waiting` 送 `{ type: 'SKIP_WAITING' }`，輪詢等到新 SW `activated` 才 `location.reload()`；可在 DevTools 手動按 **Skip waiting** 得到同樣效果。
+
+### 本專案自動化驗證
+
+`e2e/pwa.spec.ts` 的「實際升版」測試會改動 `dist/sw.js` 模擬新部署、呼叫 `registration.update()`，確認橫幅出現、按下按鈕後由新版 SW 接手，最後還原檔案。

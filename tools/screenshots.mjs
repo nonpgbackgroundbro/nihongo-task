@@ -132,6 +132,10 @@ async function run() {
           }
         }
       }
+      if (step.updateBanner) {
+        await page.evaluate(() => window.dispatchEvent(new Event('nt:update-ready')));
+        await page.waitForTimeout(250);
+      }
       if (step.dark) {
         await page.evaluate(() => {
           document.documentElement.classList.add('dark');

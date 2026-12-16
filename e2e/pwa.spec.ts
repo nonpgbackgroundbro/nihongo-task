@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { resetApp } from './helpers';
 
 test.describe('PWA 與離線', () => {
@@ -82,5 +83,82 @@ test.describe('PWA 與離線', () => {
       await expect(page.locator('main')).not.toBeEmpty();
     }
     await context.setOffline(false);
+  });
+  test('實際升版：按下重新載入會啟用等待中的新 Service Worker', async ({ page }) => {
+    await resetApp(page);
+    await page.goto('/');
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready;
+    });
+    // 首次註冊後重新載入一次，讓頁面由 Service Worker 控制
+    await page.reload();
+    await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+
+    const swPath = 'dist/sw.js';
+    const original = readFileSync(swPath);
+    try {
+      // 模擬部署新版本：改動 sw.js，並在新版加入可辨識的版本回覆
+      const marker = `
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === '__e2e_version') {
+    event.ports[0].postMessage('v2');
+  }
+});
+// bumped ${Date.now()}
+`;
+      writeFileSync(swPath, original.toString() + marker);
+
+      // 不重新載入頁面，直接讓瀏覽器檢查 Service Worker 更新
+      await page.evaluate(async () => {
+        const reg = await navigator.serviceWorker.getRegistration();
+        await reg?.update();
+      });
+
+      // 新 SW 安裝完成後才會進入 waiting；update() 回傳時可能仍在 installing
+      await expect
+        .poll(
+          () =>
+            page.evaluate(async () => {
+              const reg = await navigator.serviceWorker.getRegistration();
+              return Boolean(reg?.waiting);
+            }),
+          { timeout: 15_000 },
+        )
+        .toBe(true);
+
+      // 由 App 自己的 onNeedRefresh 流程跳出橫幅
+      const reloadButton = page.getByRole('button', { name: '重新載入' });
+      await expect(reloadButton).toBeVisible();
+      const reloaded = page.waitForEvent('load');
+      await reloadButton.click();
+      await reloaded;
+
+      // 重新載入後由「新版」Service Worker 接手（能回覆版本標記）
+      const version = await page.evaluate(async () => {
+        const controller = navigator.serviceWorker.controller;
+        if (!controller) return null;
+        return new Promise<string | null>((resolve) => {
+          const channel = new MessageChannel();
+          const timer = setTimeout(() => resolve(null), 1500);
+          channel.port1.onmessage = (event) => {
+            clearTimeout(timer);
+            resolve(String(event.data));
+          };
+          controller.postMessage({ type: '__e2e_version' }, [channel.port2]);
+        });
+      });
+      expect(version).toBe('v2');
+
+      const state = await page.evaluate(async () => {
+        const reg = await navigator.serviceWorker.getRegistration();
+        return { waiting: Boolean(reg?.waiting), active: reg?.active?.state ?? null };
+      });
+      expect(state.waiting).toBe(false);
+      expect(state.active).toBe('activated');
+      await expect(page.getByText('有新版本可以使用。')).toHaveCount(0);
+    } finally {
+      // 還原建置產物，避免影響後續測試
+      writeFileSync(swPath, original);
+    }
   });
 });
