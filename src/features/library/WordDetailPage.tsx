@@ -149,7 +149,6 @@ export function WordDetailPage() {
                   {card.state === 'new' ? '新卡' : `下次 ${formatDueLabel(card.dueAt, now)}`}
                 </span>
                 <span className="text-ink-soft">穩定度 {card.stability.toFixed(1)} 天</span>
-                {card.lapses >= 6 ? <Badge tone="danger">頑固</Badge> : null}
               </li>
             ))}
           </ul>

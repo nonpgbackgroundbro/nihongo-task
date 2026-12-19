@@ -56,9 +56,3 @@ export function lessonMastery(
   }
   return out;
 }
-
-export const LEECH_LAPSES = 6;
-
-export function isLeech(card: CardState): boolean {
-  return card.lapses >= LEECH_LAPSES;
-}

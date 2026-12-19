@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { words } from './helpers';
 import { newCardState } from '../src/domain/srs';
 import type { CardState } from '../src/domain/card';
-import { classifyMastery, isLeech, lessonMastery, LEECH_LAPSES } from '../src/domain/mastery';
+import { classifyMastery, lessonMastery } from '../src/domain/mastery';
 import type { Direction } from '../src/domain/types';
 
 const NOW = new Date(2026, 4, 10, 10, 0, 0);
@@ -35,11 +35,6 @@ describe('掌握度分類', () => {
         ['jp2zh', 'zh2jp'],
       ),
     ).toBe('familiar');
-  });
-
-  it('頑固字以 lapses >= 6 判定', () => {
-    expect(isLeech(card('jp2zh', { lapses: LEECH_LAPSES - 1 }))).toBe(false);
-    expect(isLeech(card('jp2zh', { lapses: LEECH_LAPSES }))).toBe(true);
   });
 });
 

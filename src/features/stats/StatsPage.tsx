@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../../app/store';
-import { Badge, Card, EmptyState } from '../../ui/primitives';
+import { Card, EmptyState } from '../../ui/primitives';
 import { addStudyDays, getStudyDay, studyDayRange } from '../../domain/studyDay';
 import { computeStreak } from '../../domain/streak';
 import { FlameIcon } from '../../ui/icons';
@@ -9,7 +9,6 @@ import {
   accuracyByPos,
   activeDays,
   dailyActivity,
-  leechWords,
   masteryTotals,
   overallAccuracy,
   weakestItems,
@@ -30,7 +29,6 @@ export function StatsPage() {
   const lessons = useMemo(() => lessonMastery(dataset.words, cardsByItem, settings.enabledDirections), [dataset.words, cardsByItem, settings.enabledDirections]);
   const activity = useMemo(() => dailyActivity(logs, attempts, last30), [logs, attempts, last30]);
   const streak = useMemo(() => computeStreak(activeDays(logs, attempts), today), [logs, attempts, today]);
-  const leeches = useMemo(() => leechWords(dataset.words, cardsByItem), [dataset.words, cardsByItem]);
   const weakest = useMemo(() => weakestItems(attempts, 20), [attempts]);
   const posAccuracy = useMemo(() => accuracyByPos(attempts, dataset.words), [attempts, dataset.words]);
   const totals = useMemo(() => masteryTotals(mastery), [mastery]);
@@ -51,7 +49,6 @@ export function StatsPage() {
           <Stat label="練習正確率" value={`${accuracy}%`} />
           <Stat label="目前連續" value={`${streak.current} 天`} />
           <Stat label="最長連續" value={`${streak.longest} 天`} />
-          <Stat label="頑固字" value={leeches.length} />
         </div>
         <p className="text-xs text-ink-soft">
           熟悉＝所有啟用方向的卡片穩定度 ≥ 21 天且不在學習狀態。以今日學習日 {today} 計算。
@@ -109,24 +106,6 @@ export function StatsPage() {
         )}
       </Card>
 
-      <Card className="flex flex-col gap-3" id="leech">
-        <h2 className="text-sm font-semibold">頑固字（lapses ≥ 6）</h2>
-        {leeches.length === 0 ? (
-          <p className="text-sm text-ink-soft">目前沒有頑固字。繼續保持！</p>
-        ) : (
-          <ul className="flex flex-col gap-1">
-            {leeches.map((row) => (
-              <li key={row.word.id} className="flex items-center justify-between gap-2 text-sm">
-                <Link to={`/library/${row.word.id}`} className="font-semibold text-primary">
-                  {row.word.jp}
-                </Link>
-                <span className="text-ink-soft">{row.word.zh}</span>
-                <Badge tone="danger">忘記 {row.lapses} 次</Badge>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Card>
 
       <Card className="flex flex-col gap-3">
         <h2 className="text-sm font-semibold">最弱的 20 個單字</h2>

@@ -8,9 +8,9 @@ import type { Word } from '../../domain/types';
 import { classifyMastery, type Mastery } from '../../domain/mastery';
 import { POS_VALUES } from '../../domain/types';
 import { RubyText } from '../../ui/RubyText';
-import { ArrowRightIcon, FlameIcon, StarIcon } from '../../ui/icons';
+import { ArrowRightIcon, StarIcon } from '../../ui/icons';
 
-export type MasteryFilter = 'all' | Mastery | 'leech';
+export type MasteryFilter = 'all' | Mastery;
 
 export interface LibraryFilters {
   query: string;
@@ -59,9 +59,7 @@ export function filterWords(
     if (filters.hasExample === 'no' && word.hasExample) return false;
     const cards = options.cardsByItem.get(word.id) ?? [];
     if (filters.mastery !== 'all') {
-      if (filters.mastery === 'leech') {
-        if (!cards.some((card) => card.lapses >= 6)) return false;
-      } else if (classifyMastery(cards as never, options.directions as never) !== filters.mastery) {
+      if (classifyMastery(cards as never, options.directions as never) !== filters.mastery) {
         return false;
       }
     }
@@ -206,7 +204,6 @@ export function LibraryPage() {
                   <option value="new">未學</option>
                   <option value="learning">學習中</option>
                   <option value="familiar">熟悉</option>
-                  <option value="leech">頑固字</option>
                 </select>
               </label>
               <label className="flex flex-col gap-1 text-xs">
@@ -341,7 +338,6 @@ export function WordRowContent({ word }: { word: Word }) {
   const { cardsByItem, settings, stars } = useStore();
   const cards = cardsByItem.get(word.id) ?? [];
   const mastery = classifyMastery(cards, settings.enabledDirections);
-  const leech = cards.some((card) => card.lapses >= 6);
   const masteryLabel: Record<Mastery, { text: string; tone: 'neutral' | 'primary' | 'success' }> = {
     new: { text: '未學', tone: 'neutral' },
     learning: { text: '學習中', tone: 'primary' },
@@ -357,11 +353,6 @@ export function WordRowContent({ word }: { word: Word }) {
           {stars.has(`word:${word.id}`) ? (
             <span role="img" aria-label="已收藏" className="text-warning">
               <StarIcon size={15} filled />
-            </span>
-          ) : null}
-          {leech ? (
-            <span role="img" aria-label="頑固字" className="text-warning">
-              <FlameIcon size={15} />
             </span>
           ) : null}
         </span>

@@ -14,7 +14,6 @@ import { buildAttemptStats } from '../../domain/weights';
 import { matchReadingInput, matchWordInput, acceptedForms } from '../../domain/normalize';
 import { recordAttempt } from '../../db/repository';
 import { getStudyDay } from '../../domain/studyDay';
-import { LEECH_LAPSES } from '../../domain/constants';
 
 export interface AnswerFeedback {
   correct: boolean;
@@ -29,7 +28,7 @@ export interface PracticeSummary {
   wrong: Question[];
 }
 
-export type ScopeKind = 'all' | 'lessons' | 'lesson' | 'favorites' | 'wrongbook' | 'leech' | 'deck' | 'counterCat';
+export type ScopeKind = 'all' | 'lessons' | 'lesson' | 'favorites' | 'wrongbook' | 'deck' | 'counterCat';
 
 export function usePracticeSession() {
   const [params] = useSearchParams();
@@ -66,17 +65,6 @@ export function usePracticeSession() {
       return {
         lessons: null,
         wordIds: wrongbook.filter((row) => row.itemType === 'word').map((row) => row.itemId),
-        counterCats: null,
-      };
-    }
-    if (scopeKind === 'leech') {
-      const byItem = new Map<string, number>();
-      for (const card of cards) {
-        byItem.set(card.itemId, Math.max(byItem.get(card.itemId) ?? 0, card.lapses));
-      }
-      return {
-        lessons: null,
-        wordIds: [...byItem.entries()].filter(([, lapses]) => lapses >= LEECH_LAPSES).map(([id]) => id),
         counterCats: null,
       };
     }

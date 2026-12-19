@@ -14,7 +14,6 @@ import {
   type Scheduler,
 } from '../src/domain/srs';
 import type { CardState } from '../src/domain/card';
-import { isLeech } from '../src/domain/mastery';
 import { getStudyDay } from '../src/domain/studyDay';
 
 let scheduler: Scheduler;
@@ -54,7 +53,7 @@ describe('FSRS 封裝', () => {
     expect(restored).toEqual(card);
   });
 
-  it('複習中忘了會累積 lapses，達 6 次成為頑固字（由 mastery 判定）', () => {
+  it('複習中忘了會累積 lapses', () => {
     let card = baseCard({ state: 'review', stability: 30, difficulty: 5, reps: 5, dueAt: NOW.getTime() });
     let now = NOW;
     for (let i = 0; i < 6; i += 1) {
@@ -70,7 +69,6 @@ describe('FSRS 封裝', () => {
       }
     }
     expect(card.lapses).toBeGreaterThanOrEqual(6);
-    expect(isLeech(card)).toBe(true);
   });
 
   it('下次時間文字', () => {

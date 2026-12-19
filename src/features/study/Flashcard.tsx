@@ -5,9 +5,8 @@ import { GRADE_LABEL, previewGrades, type Scheduler } from '../../domain/srs';
 import { Badge, Button, Card, IconButton, cx } from '../../ui/primitives';
 import { RubyText } from '../../ui/RubyText';
 import { useSpeech, speechTextForReading } from '../speech';
-import { isLeech } from '../../domain/mastery';
 import { counterLabel, gradeChoice, type Question } from '../../domain/quiz';
-import { CheckCircleIcon, CloseIcon, FlameIcon, FolderPlusIcon, NotebookIcon, SpeakerIcon, StarIcon } from '../../ui/icons';
+import { CheckCircleIcon, CloseIcon, FolderPlusIcon, NotebookIcon, SpeakerIcon, StarIcon } from '../../ui/icons';
 
 export interface FlashcardProps {
   itemType: 'word' | 'counter';
@@ -152,12 +151,6 @@ export function Flashcard({
       <Card className="nt-flip flex min-h-[46dvh] flex-col items-center justify-center gap-4 text-center">
         <div className="flex items-center gap-2 text-xs text-ink-soft">
           <Badge tone="neutral">{DIRECTION_LABEL[direction] ?? direction}</Badge>
-          {isLeech(card) ? (
-            <Badge tone="danger" className="inline-flex items-center gap-1">
-              <FlameIcon size={13} />
-              頑固字
-            </Badge>
-          ) : null}
           {card.state === 'new' ? <Badge tone="primary">新卡</Badge> : null}
         </div>
 

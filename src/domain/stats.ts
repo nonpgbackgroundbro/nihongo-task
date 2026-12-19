@@ -1,6 +1,6 @@
 import type { CardState } from './card';
 import { classifyMastery, type Mastery } from './mastery';
-import { ACTIVE_DAY_MINIMUM, LEECH_LAPSES } from './constants';
+import { ACTIVE_DAY_MINIMUM } from './constants';
 import type { Direction, ErrorType } from './types';
 
 export interface LogLike {
@@ -64,18 +64,6 @@ export function wordMastery(words: { id: string }[], cardsByItem: Map<string, Ca
   return out;
 }
 
-export function leechWords(
-  words: { id: string; jp: string; zh: string; lesson: number }[],
-  cardsByItem: Map<string, CardState[]>,
-): { word: (typeof words)[number]; lapses: number }[] {
-  const out: { word: (typeof words)[number]; lapses: number }[] = [];
-  for (const word of words) {
-    const cards = cardsByItem.get(word.id) ?? [];
-    const lapses = cards.reduce((max, card) => Math.max(max, card.lapses), 0);
-    if (lapses >= LEECH_LAPSES) out.push({ word, lapses });
-  }
-  return out.sort((a, b) => b.lapses - a.lapses);
-}
 
 export interface WeakWord {
   itemId: string;

@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useStore } from '../../app/store';
 import { Badge, Button, Card, EmptyState, ProgressBar, ProgressRing } from '../../ui/primitives';
 import { getStudyDay, addStudyDays, studyDayRange } from '../../domain/studyDay';
-import { activeDays, dailyActivity, highestLeechCount } from './homeStats';
+import { activeDays, dailyActivity } from './homeStats';
 import { computeStreak } from '../../domain/streak';
 import { EXPORT_REMINDER_DAYS, EXPORT_REMINDER_REVIEWS } from '../../domain/constants';
 import { useStudySession } from '../study/useStudySession';
@@ -32,7 +32,7 @@ export function HomePage() {
     const activity = dailyActivity(logs, attempts, last7);
     const todaysLogs = logs.filter((log) => log.studyDay === today).length;
     const todaysAnswers = attempts.filter((attempt) => attempt.studyDay === today).length;
-    return { streak, activity, done: todaysLogs + todaysAnswers, leeches: highestLeechCount(cards) };
+    return { streak, activity, done: todaysLogs + todaysAnswers };
   }, [logs, attempts, cards, today]);
 
   const dueCount = queue?.due.length ?? 0;
@@ -157,20 +157,11 @@ export function HomePage() {
         </Alert>
       ) : null}
 
-      <div className="grid grid-cols-2 gap-3">
-        <Card className="flex flex-col gap-1">
-          <span className="text-xs text-ink-soft">頑固字</span>
-          <span className="text-xl font-bold">{stats.leeches}</span>
-          <Link to="/stats#leech" className="text-xs font-semibold text-primary">
-            查看清單
-          </Link>
-        </Card>
-        <Card className="flex flex-col gap-1">
-          <span className="text-xs text-ink-soft">已到期</span>
-          <span className="text-xl font-bold">{dueCount}</span>
-          <span className="text-xs text-ink-soft">張卡片</span>
-        </Card>
-      </div>
+      <Card className="flex flex-col gap-1">
+        <span className="text-xs text-ink-soft">已到期</span>
+        <span className="text-xl font-bold">{dueCount}</span>
+        <span className="text-xs text-ink-soft">張卡片</span>
+      </Card>
 
       <Card className="flex flex-col gap-3">
         <div className="flex items-center justify-between">

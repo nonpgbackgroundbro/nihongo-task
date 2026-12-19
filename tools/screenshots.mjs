@@ -44,7 +44,7 @@ async function seedDemo(page) {
   if (await skip.count()) await skip.click();
   await page.waitForTimeout(200);
 
-  // 完成三輪閃卡，穿插答錯以產生頑固字與錯題
+  // 完成三輪閃卡，穿插答錯以產生錯題
   const rounds = SEED_LEVEL === 'light' ? 1 : 3;
   for (let round = 0; round < rounds; round += 1) {
     await page.goto(`${BASE}/#/study`);

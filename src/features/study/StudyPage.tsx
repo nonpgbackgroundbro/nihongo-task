@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useStore } from '../../app/store';
-import { Alert, Button, Card, EmptyState, IconButton, ProgressBar } from '../../ui/primitives';
+import { Button, Card, EmptyState, IconButton, ProgressBar } from '../../ui/primitives';
 import { useStudySession } from './useStudySession';
 import { Flashcard } from './Flashcard';
 import { DeckPickerDialog } from '../library/DeckPickerDialog';
@@ -11,7 +11,7 @@ import { buildStudyQuestion, needsQuiz } from '../../domain/studyQuestion';
 import { CheckCircleIcon, UndoIcon } from '../../ui/icons';
 
 export function StudyPage() {
-  const { dataset, settings, scheduler, stars, cardsByItem, wrongbook, refresh } = useStore();
+  const { dataset, settings, scheduler, stars, wrongbook, refresh } = useStore();
   const session = useStudySession();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
@@ -189,12 +189,6 @@ export function StudyPage() {
           本輪最多 {SESSION_SIZE} 張・已載入 {session.items.length}
         </span>
       </div>
-
-      {word && cardsByItem.get(word.id)?.some((card) => card.lapses >= 6) ? (
-        <Alert tone="warning" title="這是頑固字">
-          已忘記多次。放慢速度、大聲唸出來會更有效。
-        </Alert>
-      ) : null}
 
       <DeckPickerDialog open={deckTarget !== null} onClose={() => setDeckTarget(null)} itemKey={deckTarget} />
     </div>

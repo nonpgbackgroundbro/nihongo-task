@@ -3,9 +3,6 @@
 /** 錯題本連續答對幾次自動移出。 */
 export const WRONGBOOK_RESOLVE_STREAK = 3;
 
-/** 頑固字門檻（lapses）。 */
-export const LEECH_LAPSES = 6;
-
 /** 熟悉門檻（stability 天數）。 */
 export const FAMILIAR_STABILITY_DAYS = 21;
 

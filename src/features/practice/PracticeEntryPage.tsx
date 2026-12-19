@@ -1,15 +1,14 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useStore } from '../../app/store';
 import { Badge, Button, Card, EmptyState, cx } from '../../ui/primitives';
 import { QUIZ_MODES, type QuizMode } from '../../domain/quiz';
-import { LEECH_LAPSES } from '../../domain/constants';
 import { useSpeech } from '../speech';
 
 const COUNTS = [10, 20, 50, 'inf'] as const;
 
 export function PracticeEntryPage() {
-  const { dataset, settings, stars, wrongbook, decks, cards } = useStore();
+  const { dataset, settings, stars, wrongbook, decks } = useStore();
   const speech = useSpeech();
   const navigate = useNavigate();
   const [params] = useSearchParams();
@@ -22,12 +21,6 @@ export function PracticeEntryPage() {
   const [count, setCount] = useState<(typeof COUNTS)[number]>(10);
 
   const isCounterMode = mode.startsWith('counter');
-  const leechCount = useMemo(() => {
-    const byItem = new Map<string, number>();
-    for (const card of cards) byItem.set(card.itemId, Math.max(byItem.get(card.itemId) ?? 0, card.lapses));
-    return [...byItem.values()].filter((lapses) => lapses >= LEECH_LAPSES).length;
-  }, [cards]);
-
   const availableModes = QUIZ_MODES.filter((entry) => {
     if (entry.mode === 'listen' || entry.mode === 'dictation') return speech.available;
     return true;
@@ -115,7 +108,6 @@ export function PracticeEntryPage() {
               { key: 'lesson', label: '單一課' },
               { key: 'favorites', label: `收藏（${[...stars].filter((k) => k.startsWith('word:')).length}）` },
               { key: 'wrongbook', label: `錯題本（${wrongbook.filter((row) => row.itemType === 'word').length}）` },
-              { key: 'leech', label: `頑固字（${leechCount}）` },
               { key: 'deck', label: '自訂牌組' },
             ].map((option) => (
               <label key={option.key} className="flex min-h-11 items-center gap-3 text-sm">

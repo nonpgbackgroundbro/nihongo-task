@@ -234,3 +234,9 @@
 - `AppShell` 的更新橫幅按鈕改呼叫 `applyUpdate()`，執行期間停用以避免重複點擊。
 - 測試：`tests/pwa.test.ts`（5 項）覆蓋送出訊息、輪詢成功、逾時仍重整、無 waiting、getRegistration 失敗；
   `e2e/pwa.spec.ts` 新增實際升版測試（改 `dist/sw.js` → `registration.update()` → 橫幅 → 點擊 → 確認新版 SW 接手），Playwright 共 86 項。
+
+### D-048 移除「頑固字」功能
+- 使用者決定直接移除頑固字，不再以 `lapses >= 6` 標記、統計或提供專屬練習範圍。
+- 移除範圍：首頁頑固字卡片、閃卡頑固字徽章、複習頁警告、統計頁總覽數字與頑固字清單、單字庫篩選與列表／詳情標記、練習範圍「頑固字」、`LEECH_LAPSES` 常數與 `isLeech`／`leechWords`／`highestLeechCount` 輔助函式。
+- 保留 `CardState.lapses` 欄位與 FSRS 累計邏輯，因為 D-044 的「新卡或忘記過的卡先答 4 選 1」仍以 `lapses > 0` 判斷；僅移除對外的頑固字標籤與功能。
+- 移除 `#leech` 錨點與相關測試；更新 SPEC 與截圖。

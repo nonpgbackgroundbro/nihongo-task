@@ -126,7 +126,6 @@ test.describe('統計頁、熟練度地圖、連續天數與補救', () => {
     await page.goto('/#/stats');
     await expect(page.getByText('還沒有足夠的練習紀錄')).toBeVisible();
     await expect(page.getByText('還沒有答錯紀錄。')).toBeVisible();
-    await expect(page.getByText('目前沒有頑固字。繼續保持！')).toBeVisible();
     expect(errors).toEqual([]);
   });
 

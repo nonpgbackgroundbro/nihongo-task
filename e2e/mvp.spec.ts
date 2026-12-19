@@ -20,7 +20,10 @@ test.describe('MVP 關卡：開啟 → 複習 → 重新整理 → 進度還在'
 
     // 正面日文大字，翻面後顯示中文
     await revealStudyCard(page);
-    await expect(page.getByText('名詞').first()).toBeVisible();
+    // 新卡順序會洗牌，第一張不一定是名詞；只要顯示詞性即可
+    await expect(
+      page.getByText(/^(名詞|動詞|イ形容詞|ナ形容詞|副詞|代名詞|接尾詞|感動詞|連語|接頭詞|連體詞|助詞|接續詞|慣用語|助動詞)$/).first(),
+    ).toBeVisible();
 
     const gradings = await completeStudyRound(page);
     expect(gradings).toBeGreaterThan(0);
