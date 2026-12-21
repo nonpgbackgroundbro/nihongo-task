@@ -39,9 +39,9 @@ npx lighthouse http://localhost:4188/ \
 | Best Practices | **100** |
 | SEO | **100** |
 
-核心指標：FCP 0.9 s、LCP 2.1 s、TBT 0 ms、CLS 0。
+核心指標：FCP 0.9 s、LCP 2.0 s、TBT 0 ms、CLS 0。
 
-- 首屏 JS 大小（GitHub Pages 實際 gzip 傳輸）：主入口 `assets/index-*.js` 160,965 bytes ＋ `assets/rolldown-runtime-*.js` 450 bytes ＝ **161,415 bytes（約 157.6 KiB）**；CSS 5,415 bytes（gzip）。門檻 ≤ 250 KB。
+- 首屏 JS 大小（GitHub Pages 實際 gzip 傳輸）：主入口 `assets/index-*.js` 160,949 bytes ＋ `assets/rolldown-runtime-*.js` 450 bytes ＝ **161,399 bytes（約 157.6 KiB）**；CSS 5,415 bytes（gzip）。門檻 ≤ 250 KB。
 - Playwright 瀏覽器實測（手機 390×844、桌機 1280×800）：manifest 載入正常（`start_url` / `scope` 為 `/nihongo-task/`）、Service Worker scope 正確、直接開啟並重整 `#/settings` 深層連結正常、離線重整仍可顯示內容、console error 0。
 - `robots.txt` 回傳 `Disallow: /`。
 - 截圖：`76-pages-home-light-mobile.png`、`76-pages-home-light-desktop.png`（首次開啟引導畫面）。
