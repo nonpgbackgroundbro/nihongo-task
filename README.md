@@ -55,15 +55,19 @@ source/*.ipynb → tools/extract_notebook.py → data/raw/*.json
 - Output directory：`dist`
 - 不需設定 rewrite；路由使用 HashRouter。
 
-### GitHub Pages（含子路徑）
+### GitHub Pages（目前採用）
 
-若站台位於 `https://<user>.github.io/<repo>/`：
+- 網址：<https://nonpgbackgroundbro.github.io/nihongo-task/>
+- Repo：<https://github.com/nonpgbackgroundbro/nihongo-task>（public；GitHub Pages 免費方案需要）
+- 建置：`npm run build:web`（只建置前端；資料檔已 commit，不需要 Python）
+- 部署：`npm run deploy` 會以 `VITE_BASE_PATH=/nihongo-task/` 建置，並把 `dist/` 推到 `gh-pages` 分支
+- Pages 設定：Source 選 `gh-pages` 分支、`/ (root)`
 
-```bash
-VITE_BASE_PATH=/<repo>/ npm run build
-```
+更新內容後執行 `npm run deploy`，約 1 分鐘後生效。若日後改用自訂網域或 `https://<user>.github.io/` 根站，需調整 `package.json` 的 `deploy` 腳本與 `VITE_BASE_PATH` 後重新部署。
 
-`VITE_BASE_PATH` 同時套用到 Vite base、manifest start_url / scope 與 Service Worker。將 `dist/` 發佈到 Pages 即可。
+`VITE_BASE_PATH` 同時套用到 Vite base、manifest start_url / scope 與 Service Worker。
+
+> 公開連結代表 `dist` 內的單字與例句也能被下載；目前資料為教材內容，僅供班級使用，請勿任意再散布。公開 repo 也代表 `source/`、`data/` 的教材內容可被查看。
 
 ## 備份與換裝置
 
