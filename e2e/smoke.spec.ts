@@ -40,6 +40,8 @@ test.describe('全面煙霧測試：所有路由沒有 console error 或未處�
     });
 
     await resetApp(page);
+    // 上方標題列不重複提供「量詞」入口；量詞仍在單字庫分頁與練習中
+    await expect(page.locator('header').getByRole('link', { name: '量詞' })).toHaveCount(0);
     for (const route of ROUTES) {
       const [pathname, search] = route.replace(/^#/, '').split('?');
       await page.evaluate(

@@ -85,9 +85,6 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-[720px] items-center justify-between gap-2 px-4 py-2">
           <h1 className="truncate text-base font-bold">{title}</h1>
           <div className="flex items-center gap-1">
-            <NavLink to="/counters" className="rounded-xl px-3 py-2 text-sm font-semibold text-primary hover:bg-primary-soft">
-              量詞
-            </NavLink>
             <NavLink
               to="/settings"
               aria-label="設定"

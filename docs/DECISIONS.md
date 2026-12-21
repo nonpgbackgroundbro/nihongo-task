@@ -240,3 +240,14 @@
 - 移除範圍：首頁頑固字卡片、閃卡頑固字徽章、複習頁警告、統計頁總覽數字與頑固字清單、單字庫篩選與列表／詳情標記、練習範圍「頑固字」、`LEECH_LAPSES` 常數與 `isLeech`／`leechWords`／`highestLeechCount` 輔助函式。
 - 保留 `CardState.lapses` 欄位與 FSRS 累計邏輯，因為 D-044 的「新卡或忘記過的卡先答 4 選 1」仍以 `lapses > 0` 判斷；僅移除對外的頑固字標籤與功能。
 - 移除 `#leech` 錨點與相關測試；更新 SPEC 與截圖。
+
+### D-049 公開給組員與老師的部署方式
+- 使用者選擇 GitHub Pages 公開連結：組員只需開網址即可使用，不需安裝 Node/Python；老師則直接取得完整 repo 繳交。
+- 建立 public repo `nonpgbackgroundbro/nihongo-task`；網站由 `npm run deploy` 建置（`VITE_BASE_PATH=/nihongo-task/`）並推到 `gh-pages` 分支，Pages Source 設為 `gh-pages` / root。
+- 因現有 GitHub OAuth token 沒有 `workflow` scope，無 GitHub Actions 自動部署；改用 `gh-pages` 套件部署。若之後重新授權並想改回 Actions，可用 `workflow` scope 補上 workflow。
+- `robots.txt` 改為 `Disallow: /`，避免班級用網站被搜尋引擎索引；但公開 repo 與 Pages 上的教材資料仍可被直接下載，已於 README 明確提醒授權與散布風險。
+- 未採用 Cloudflare Access、Netlify、Vercel；目前沒有後端／帳號，學習進度仍只存在各使用者裝置的 IndexedDB。
+
+### D-050 移除上方標題列的「量詞」按鍵
+- 使用者反映上方 navigation bar 的「量詞」按鍵多餘；量詞仍可從單字庫分頁與練習入口進入，因此只移除 `AppShell` 標題列的 `NavLink to="/counters"`。
+- `/counters` 路由與量詞功能不變；`e2e/smoke.spec.ts` 加入斷言，確保標題列不再出現「量詞」連結。

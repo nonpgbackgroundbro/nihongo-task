@@ -186,6 +186,7 @@ Dexie 資料表：`cards`、`reviewLog`（只追加）、`attempts`、`wrongbook
 - Service Worker 預快取殼層與資料 JSON；離線可用。
 - 新版提示「有新版本，重新載入」，session 中絕不自動重新整理。
 - base 與 scope 由 `VITE_BASE_PATH` 控制，支援 GitHub Pages 子路徑。
+- 公開部署：GitHub Pages（`gh-pages` 分支），網址 <https://nonpgbackgroundbro.github.io/nihongo-task/>；`robots.txt` 阻擋索引；公開連結與教材授權提醒見 README。
 
 ## 12. 品質門檻
 

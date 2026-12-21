@@ -25,6 +25,27 @@ npx lighthouse http://localhost:4188/ \
 
 > 註：Lighthouse 12 已移除 PWA 類別，「可安裝」改以 e2e 檢查 manifest（`zh-Hant`、`standalone`、maskable 圖示、192/512 圖示）與 Service Worker 預快取（`index.html`、`data/words.json`、`data/counters.json`）驗證，見 `e2e/pwa.spec.ts`。
 
+## GitHub Pages 部署實測（2026-12-21）
+
+站台：<https://nonpgbackgroundbro.github.io/nihongo-task/>（repo：<https://github.com/nonpgbackgroundbro/nihongo-task>，public）
+
+- 建置與部署：`npm run deploy`（`VITE_BASE_PATH=/nihongo-task/` → `dist/` → `gh-pages` 分支）；Pages Source 為 `gh-pages` / root。
+- Lighthouse 行動裝置模擬（實際公開網址）：
+
+| 類別 | 分數 |
+|---|---:|
+| Performance | **99** |
+| Accessibility | **100** |
+| Best Practices | **100** |
+| SEO | **100** |
+
+核心指標：FCP 0.9 s、LCP 2.1 s、TBT 0 ms、CLS 0。
+
+- 首屏 JS 大小（GitHub Pages 實際 gzip 傳輸）：主入口 `assets/index-*.js` 160,965 bytes ＋ `assets/rolldown-runtime-*.js` 450 bytes ＝ **161,415 bytes（約 157.6 KiB）**；CSS 5,415 bytes（gzip）。門檻 ≤ 250 KB。
+- Playwright 瀏覽器實測（手機 390×844、桌機 1280×800）：manifest 載入正常（`start_url` / `scope` 為 `/nihongo-task/`）、Service Worker scope 正確、直接開啟並重整 `#/settings` 深層連結正常、離線重整仍可顯示內容、console error 0。
+- `robots.txt` 回傳 `Disallow: /`。
+- 截圖：`76-pages-home-light-mobile.png`、`76-pages-home-light-desktop.png`（首次開啟引導畫面）。
+
 ## 首屏 JS 大小（gzip，不含資料 JSON）
 
 | 檔案 | gzip |
@@ -83,7 +104,7 @@ npm run build   # → exit=0
 
 - `mobile` = 390×844（deviceScaleFactor 2）
 - `desktop` = 1280×800
-- 序號 30–36 為深色模式；40 以後是後續修正（練習範圍滑桿、卡片動作、設定、複習作答、SVG 圖示）的截圖；60–65 為圖示改版（淺色 60–62、深色 63–65）；66–67 為 PWA 更新提示（淺色／深色）；68–75 為移除頑固字後的畫面（首頁／統計／練習／單字庫，淺色 68–71、深色 72–75）
+- 序號 30–36 為深色模式；40 以後是後續修正（練習範圍滑桿、卡片動作、設定、複習作答、SVG 圖示）的截圖；60–65 為圖示改版（淺色 60–62、深色 63–65）；66–67 為 PWA 更新提示（淺色／深色）；68–75 為移除頑固字後的畫面（首頁／統計／練習／單字庫，淺色 68–71、深色 72–75）；76 為 GitHub Pages 公開部署的首頁首次開啟畫面
 
 重跑截圖：
 

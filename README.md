@@ -26,7 +26,7 @@ npm run dev          # http://localhost:4188
 
 1. `npm install`
 2. `npm run data:build`（應顯示 0 error / 0 warning）
-3. `npm run build`（成功；首屏 JS 約 159 KB gzip）
+3. `npm run build`（成功；首屏 JS 約 161 KB gzip）
 4. `npm test`（106 項）
 5. `npm run test:e2e`（86 項）
 6. `npm run preview` 後以瀏覽器開啟，依序試：首次引導 → 開始今日複習 → 評分 → 重整 → 練習 → 錯題本 → 單字庫 → 量詞 → 統計 → 設定匯出
