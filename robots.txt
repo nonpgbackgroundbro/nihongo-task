@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+
+# 班級使用；不開放搜尋引擎索引。

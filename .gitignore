@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.lighthouseci/
+.DS_Store
+*.local
+.env
+.env.*
+!.env.example
+Python-03-B14A01119.docx
+Python-03-B14A01119.pdf
